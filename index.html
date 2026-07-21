@@ -447,6 +447,15 @@
 
       <!-- Featured: Totem -->
       <div class="project-featured">
+        <a
+          href="https://github.com/ZadriW/totem-master"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="proj-featured-link"
+          title="github.com/ZadriW/totem-master"
+          data-i18n-aria="proj.featured.linkAria"
+          aria-label="Ver repositório no GitHub — Totem Master"
+        ><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
         <div class="project-featured-info">
           <p class="proj-label mono" data-i18n-html="proj.featured.label"><span class="accent">// projeto em destaque</span></p>
           <h3 class="proj-title" data-i18n="proj.featured.title">Dashboard de Eventos — Vendas e operação em eventos comerciais</h3>
@@ -470,42 +479,23 @@
           </div>
         </div>
         <div class="project-featured-visual">
-          <div class="code-window">
-            <div class="code-window-bar">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-              <span class="code-window-title mono" data-i18n="proj.code.title">app.py — Totem Odonto Master</span>
-            </div>
-            <pre class="code-block"><code><span class="code-comment" data-i18n="proj.code.c1"># Plataforma de vendas para eventos comerciais</span>
-<span class="code-comment" data-i18n="proj.code.c2"># Cada evento = catálogo + estoque + vendedores</span>
-
-<span class="code-kw">def</span> <span class="code-fn">registrar_venda</span>(evento, carrinho, pagamento):
-    <span class="code-comment" data-i18n="proj.code.c3">"""Aplica promoções e cria pedido pendente."""</span>
-    total = promotions.<span class="code-fn">calcular</span>(evento, carrinho)
-    pedido = transactions.<span class="code-fn">criar</span>(total, pagamento)
-    <span class="code-kw">return</span> pedido
-
-<span class="code-kw">def</span> <span class="code-fn">confirmar_pagamento</span>(pedido, codigo_aut):
-    <span class="code-comment" data-i18n="proj.code.c4">"""Confirma pagamento e atualiza estoque."""</span>
-    venda = transactions.<span class="code-fn">confirmar</span>(pedido, codigo_aut)
-    stock.<span class="code-fn">baixar</span>(venda.itens)
-    <span class="code-kw">return</span> venda.comprovante</code></pre>
-          </div>
-          <div class="proj-arch">
-            <div class="arch-item">
-              <i class="fa-solid fa-laptop"></i>
-              <span data-i18n="proj.arch1">Vendedor vende</span>
-            </div>
-            <div class="arch-arrow">→</div>
-            <div class="arch-item">
-              <i class="fa-solid fa-database"></i>
-              <span data-i18n="proj.arch2">Sistema registra</span>
-            </div>
-            <div class="arch-arrow">→</div>
-            <div class="arch-item">
-              <i class="fa-solid fa-file-invoice"></i>
-              <span data-i18n="proj.arch3">Admin acompanha</span>
+          <div class="proj-flow">
+            <p class="proj-flow-label mono"><span class="accent">//</span> <span data-i18n="proj.flow.label">fluxo do sistema</span></p>
+            <div class="proj-arch">
+              <div class="arch-item">
+                <span class="arch-icon"><i class="fa-solid fa-laptop"></i></span>
+                <span data-i18n="proj.arch1">Vendedor vende</span>
+              </div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-item">
+                <span class="arch-icon"><i class="fa-solid fa-database"></i></span>
+                <span data-i18n="proj.arch2">Sistema registra</span>
+              </div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-item">
+                <span class="arch-icon"><i class="fa-solid fa-file-invoice"></i></span>
+                <span data-i18n="proj.arch3">Admin acompanha</span>
+              </div>
             </div>
           </div>
         </div>
