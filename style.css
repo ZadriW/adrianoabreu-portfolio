@@ -46,6 +46,10 @@ html.nicescroll-enabled {
   overflow: hidden;
 }
 
+html.nicescroll-enabled body {
+  cursor: auto;
+}
+
 body {
   background-color: var(--bg);
   color: var(--text);
@@ -976,6 +980,101 @@ ul { list-style: none; }
   flex-shrink: 0;
 }
 
+/* Embaixador Master spotlight */
+.project-spotlight {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.project-spotlight::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent 70%);
+}
+.project-spotlight:hover { border-color: var(--border-glow); }
+.ps-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+.ps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.ps-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.ps-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+.ps-desc {
+  font-size: .9rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.ps-desc strong { color: var(--text); }
+.ps-stack { margin-top: auto; }
+.ps-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.ps-features li {
+  display: flex;
+  gap: .7rem;
+  align-items: flex-start;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: .85rem .9rem;
+  transition: border-color .2s;
+}
+.ps-features li:hover { border-color: var(--border-glow); }
+.ps-features i {
+  font-size: .85rem;
+  margin-top: .2rem;
+  flex-shrink: 0;
+}
+.ps-features strong {
+  display: block;
+  font-size: .8rem;
+  margin-bottom: .15rem;
+}
+.ps-features span {
+  display: block;
+  font-size: .75rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 /* Project cards grid */
 .projects-grid {
   display: grid;
@@ -1161,7 +1260,8 @@ ul { list-style: none; }
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(16,185,129,.1);
 }
-.contact-card > i {
+.contact-card > i,
+.contact-card > .nml-icon {
   font-size: 1.2rem;
   color: var(--accent);
   flex-shrink: 0;
@@ -1469,6 +1569,11 @@ footer {
     right: 1.25rem;
   }
   .proj-features     { grid-template-columns: repeat(2, 1fr); }
+  .project-spotlight {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1.25rem;
+    gap: 1.5rem;
+  }
   .projects-grid     { grid-template-columns: repeat(2, 1fr); }
   .edu-grid          { grid-template-columns: 1fr; }
 }
@@ -1588,6 +1693,9 @@ footer {
     font-size: .75rem;
   }
   .proj-features   { grid-template-columns: 1fr; }
+  .project-spotlight { padding: 1.25rem 1rem; }
+  .ps-title { font-size: clamp(1.1rem, 4.5vw, 1.3rem); }
+  .ps-features { grid-template-columns: 1fr; }
   .projects-grid   { grid-template-columns: 1fr; }
   .certs-grid      { grid-template-columns: 1fr; }
   .contact-grid    { grid-template-columns: 1fr; }
@@ -1610,5 +1718,230 @@ footer {
   }
   .pf-item {
     padding: .85rem;
+  }
+}
+
+/* ── NOTION MENTION LINK (Opção A) ───────────────────────── */
+.notion-mention {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  max-width: 100%;
+  padding: .2rem .45rem;
+  border-radius: 5px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: .875rem;
+  line-height: 1.4;
+  transition: background .15s, color .15s;
+  outline: none;
+}
+.notion-mention:hover,
+.notion-mention:focus-visible {
+  background: var(--bg-3);
+  color: var(--text);
+}
+.notion-mention:focus-visible {
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, .35);
+}
+
+.notion-mention--compact {
+  gap: .35rem;
+  padding: .25rem .5rem;
+  font-size: .75rem;
+  color: var(--text-muted);
+}
+.notion-mention--compact:hover,
+.notion-mention--compact:focus-visible {
+  color: var(--accent);
+}
+.notion-mention--name-only {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.notion-mention--name-only .nml-site {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+.proj-featured-link.notion-mention,
+.pc-links .notion-mention {
+  position: relative;
+  top: auto;
+  right: auto;
+  font-size: .75rem;
+  z-index: 2;
+}
+.project-featured > .proj-featured-link.notion-mention {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+}
+
+.notion-mention--card {
+  display: flex;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  font-size: inherit;
+  max-width: none;
+  gap: 1rem;
+}
+a.contact-card.notion-mention--card:hover,
+a.contact-card.notion-mention--card:focus-visible {
+  background: var(--bg-2);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(16,185,129,.1);
+}
+
+.notion-mention--icon {
+  padding: 0;
+  border-radius: inherit;
+}
+.notion-mention--icon:hover,
+.notion-mention--icon:focus-visible {
+  background: transparent;
+  box-shadow: none;
+}
+
+.nml-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--bg-3);
+}
+.nml-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nml-icon--lg {
+  width: 22px;
+  height: 22px;
+}
+.nml-icon--card {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: transparent;
+}
+.contact-card .nml-icon--card {
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+.nml-icon-fallback {
+  background: var(--text);
+  color: var(--bg);
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.nml-site {
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nml-sep {
+  color: var(--text-dim);
+}
+.nml-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.notion-mention--compact .nml-site {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .02em;
+}
+.nml-external-icon {
+  font-size: .68rem;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: .9;
+  margin-left: .1rem;
+}
+.notion-mention--compact:hover .nml-external-icon,
+.notion-mention--compact:focus-visible .nml-external-icon {
+  opacity: 1;
+}
+
+.nml-preview {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(4px) scale(.98);
+  transition: opacity .15s ease, transform .15s ease;
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, .55));
+}
+.nml-preview.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.nml-preview--above {
+  transform: translateY(-4px) scale(.98);
+}
+.nml-preview--above.is-open {
+  transform: translateY(0) scale(1);
+}
+.nml-preview-body {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: .9rem 1rem;
+  overflow: hidden;
+}
+.nml-preview-title {
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: .35rem;
+  color: var(--text);
+}
+.nml-preview-desc {
+  font-size: .8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: .75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nml-preview-footer {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .75rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 1024px) {
+  .project-featured > .proj-featured-link.notion-mention {
+    top: 1rem;
+    right: 1rem;
+  }
+}
+@media (max-width: 768px) {
+  .project-featured > .proj-featured-link.notion-mention {
+    top: .85rem;
+    right: .85rem;
+  }
+  .notion-mention--compact:not(.notion-mention--name-only) .nml-site {
+    display: none;
   }
 }

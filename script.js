@@ -114,7 +114,7 @@ document.addEventListener('langchange', resetTypewriter);
 const revealTargets = document.querySelectorAll(
   '.skill-group, .stepper-step, .timeline-item, .project-card, .cert-card, ' +
   '.stat-card, .contact-card, .about-text, .about-stats, ' +
-  '.project-featured, .edu-card'
+  '.project-featured, .project-spotlight, .edu-card'
 );
 
 const REVEAL_TRANSITION_MS = 450;

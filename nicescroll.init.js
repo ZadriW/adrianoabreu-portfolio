@@ -67,6 +67,7 @@
       enabletranslate3d: true,
       usetransition: true,
       bouncescroll: false,
+      grabcursorenenabled: false,
       cursordragspeed: 0.22,
       horizrailenabled: false,
       railalign: 'right',
