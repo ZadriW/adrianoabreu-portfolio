@@ -112,7 +112,7 @@ document.addEventListener('langchange', resetTypewriter);
 
 /* ── REVEAL on scroll (entrada + saída espelhada) ────────── */
 const revealTargets = document.querySelectorAll(
-  '.skill-group, .stepper-step, .timeline-item, .project-card, .cert-card, ' +
+  '.skill-group, .stepper-step, .project-card, .cert-card, ' +
   '.stat-card, .contact-card, .about-text, .about-stats, ' +
   '.project-featured, .project-spotlight, .edu-card'
 );

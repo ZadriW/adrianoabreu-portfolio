@@ -3,15 +3,15 @@
  * Favicons locais em images/previews/. Sem fetch em runtime.
  */
 window.LINK_PREVIEWS = {
-  'https://github.com/zadriw/totem-master': {
-    url: 'https://github.com/ZadriW/totem-master',
+  'https://github.com/zadriw/gosell-demo': {
+    url: 'https://github.com/ZadriW/gosell-demo',
     domain: 'github.com',
     siteName: 'GitHub',
     favicon: 'images/previews/github.svg',
-    titleKey: 'mention.totem.title',
-    descKey: 'mention.totem.desc',
-    title: 'Totem Master',
-    description: 'Dashboard de eventos para vendas e operação comercial da Dental Odonto Master.',
+    titleKey: 'mention.gosell.title',
+    descKey: 'mention.gosell.desc',
+    title: 'GoSell Demo',
+    description: 'Dashboard de eventos para vendas e operação comercial.',
   },
   'https://dentalodm.com.br': {
     url: 'https://dentalodm.com.br',
