@@ -254,6 +254,11 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   border: 0;
 }
 .section-intro { margin-top: 16px; max-width: 300px; }
+/* o texto final, invisível, dá a altura do kicker; o scramble corre por cima sem mexer no layout. No celular
+   o kicker quebra em duas linhas e os símbolos sem espaço quebravam diferente: o hero inteiro pulava a cada 12 ms */
+.hero-kicker { position: relative; }
+.hero-kicker::before { content: attr(data-texto); visibility: hidden; }
+.hero-kicker .scramble { position: absolute; inset: 0; overflow: hidden; overflow-wrap: anywhere; }
 
 /* ── TYPE ────────────────────────────────────────────────── */
 .h1, .h2, .hero-name, .work-name, .edu-title, .tl-role, .nav-name, .dock a, .step-num, .cform-success h4 {
@@ -281,7 +286,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   text-underline-offset: 3px;
   transition: color .16s var(--ease);
 }
-.link:hover { color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .link:hover { color: var(--text); } }
 
 /* ── BUTTONS ─────────────────────────────────────────────── */
 .btn {
@@ -304,13 +309,13 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   border-color: var(--jade);
   color: var(--ink);
 }
-.btn-primary:hover { background: var(--jade-hover); border-color: var(--jade-hover); }
+@media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: var(--jade-hover); border-color: var(--jade-hover); } }
 .btn-secondary {
   background: transparent;
   border-color: var(--line-strong);
   color: var(--text);
 }
-.btn-secondary:hover { border-color: var(--text-muted); }
+@media (hover: hover) and (pointer: fine) { .btn-secondary:hover { border-color: var(--text-muted); } }
 
 /* ── TAGS ────────────────────────────────────────────────── */
 .tags {
@@ -369,7 +374,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   cursor: pointer;
   transition: color .16s var(--ease);
 }
-.lang-btn:hover { color: var(--text-muted); }
+@media (hover: hover) and (pointer: fine) { .lang-btn:hover { color: var(--text-muted); } }
 .lang-btn.is-active { color: var(--text); }
 
 /* Contato: contorno em pílula com ponto de "disponível"; no hover a areia varre da esquerda,
@@ -430,6 +435,10 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   backdrop-filter: blur(14px);
   box-shadow: inset 0 0 0 1px var(--line-strong), 0 16px 40px rgba(0, 0, 0, .35);
 }
+/* no toque o desfoque custava ~40% do trabalho do compositor a cada quadro de rolagem: fundo quase opaco no lugar */
+@media (hover: none) {
+  .dock ul { background: color-mix(in srgb, var(--ink) 94%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 /* --w: largura natural da palavra (JS); --m: ampliação 1→1.45 perto do cursor */
 .dock li {
   position: relative;
@@ -455,7 +464,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   transform-origin: 50% 100%;
   transition: color .4s var(--ease);
 }
-.dock a:hover { color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .dock a:hover { color: var(--text); } }
 /* pílula da seção ativa: recorta uma cópia das palavras em tinta, então a cor nunca precisa trocar
    no meio do deslize. --ix/--iw/--im (JS): posição, largura e ampliação da palavra ativa */
 .dock-ind {
@@ -699,7 +708,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   overflow-wrap: anywhere;
   color: var(--card-link);
 }
-.work-link:hover { color: var(--card-fg); }
+@media (hover: hover) and (pointer: fine) { .work-link:hover { color: var(--card-fg); } }
 .work-link--muted { color: var(--card-muted); }
 
 /* um tom por card, da paleta */
@@ -797,7 +806,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   mask: var(--icon) center / contain no-repeat;
   transition: background-color .16s var(--ease);
 }
-.tech:hover .tech-icon { background-color: var(--c); }
+@media (hover: hover) and (pointer: fine) { .tech:hover .tech-icon { background-color: var(--c); } }
 .tech-name {
   font-size: 13px;
   line-height: 1;
@@ -805,7 +814,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   opacity: 0;
   transition: opacity .16s var(--ease);
 }
-.tech:hover .tech-name { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .tech:hover .tech-name { opacity: 1; } }
 @media (hover: none) { .tech-name { opacity: 1; } }
 .tech-more {
   margin-top: 40px;
@@ -869,7 +878,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   white-space: nowrap;
   transition: color .25s var(--ease), transform .16s var(--ease);
 }
-.seg-opt:hover { color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .seg-opt:hover { color: var(--text); } }
 .seg-opt.is-active { color: var(--ink); }
 .seg-opt:active { transform: scale(.98); }
 .seg-opt:focus-visible { outline-offset: -3px; }
@@ -1106,7 +1115,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   transition: transform .52s var(--spring-icon), color .25s var(--ease);
 }
 .faq-icon-v { transform-origin: 50% 50%; transition: transform .52s var(--spring-icon); }
-.faq-item:hover .faq-icon { color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .faq-item:hover .faq-icon { color: var(--text); } }
 .is-open .faq-icon { transform: rotate(180deg) scale(1.05); color: var(--mint); }
 .is-open .faq-icon-v { transform: scaleY(0); }
 
@@ -1224,7 +1233,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   cursor: pointer;
   transition: background-color .16s var(--ease), transform .16s var(--ease);
 }
-.cdrawer-close:hover { background: var(--surface); }
+@media (hover: hover) and (pointer: fine) { .cdrawer-close:hover { background: var(--surface); } }
 .cdrawer-close:active { transform: scale(.95); }
 .cdrawer-sub { font-size: 17px; line-height: 1.55; color: var(--sand-muted); max-width: 400px; }
 
@@ -1261,7 +1270,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   text-underline-offset: 3px;
   transition: text-decoration-color .16s var(--ease);
 }
-.cdrawer-rows a:hover { text-decoration-color: currentColor; }
+@media (hover: hover) and (pointer: fine) { .cdrawer-rows a:hover { text-decoration-color: currentColor; } }
 /* ícone da marca à esquerda de cada canal: monocromático (máscara SVG, como em Tecnologias),
    ganha a cor da marca no hover do link */
 .cdrawer-icon {
@@ -1273,7 +1282,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   mask: var(--icon) center / contain no-repeat;
   transition: background-color .16s var(--ease);
 }
-.cdrawer-rows a:hover .cdrawer-icon { background-color: var(--c); }
+@media (hover: hover) and (pointer: fine) { .cdrawer-rows a:hover .cdrawer-icon { background-color: var(--c); } }
 /* seta ↗ dos links externos, como na referência; desenhada em CSS para não depender de glifo */
 .cdrawer-arrow {
   width: 10px; height: 10px;
@@ -1283,7 +1292,7 @@ html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 0; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8l6-6M3 2h5v5'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform .16s var(--ease);
 }
-.cdrawer-rows a:hover .cdrawer-arrow { transform: translate(1px, -1px); }
+@media (hover: hover) and (pointer: fine) { .cdrawer-rows a:hover .cdrawer-arrow { transform: translate(1px, -1px); } }
 
 /* formulário de envio: mesmo filete e mesmo rótulo mono dos grupos, mas em largura total,
    porque os campos não cabem na coluna estreita ao lado do rótulo */
@@ -1446,7 +1455,7 @@ footer { padding: 32px 0; }
   color: var(--text-muted);
   transition: color .16s var(--ease);
 }
-.footer-links a:hover { color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .footer-links a:hover { color: var(--text); } }
 
 /* ── NOTION MENTION LINK (preview no hover/foco) ─────────── */
 .nml-preview {

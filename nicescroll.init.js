@@ -31,6 +31,8 @@
   function canUseNiceScroll() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     if (window.matchMedia('(max-width: 768px)').matches) return false;
+    /* só com mouse: em tela de toque larga (celular deitado, tablet) ela trocava a rolagem nativa pela emulada */
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return false;
     return true;
   }
 

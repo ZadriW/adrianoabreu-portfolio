@@ -96,6 +96,7 @@
     clearTimeout(next);
     const text = src.textContent.trim();
     const n = text.length;
+    out.parentNode.dataset.texto = text; /* a caixa reservada (style.css) acompanha o idioma */
     if (reduce || !visible) { out.textContent = text; return; }
     let step = 0, phase = 1;
     timer = setInterval(() => {
