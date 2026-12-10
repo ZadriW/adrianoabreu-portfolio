@@ -89,9 +89,10 @@
   }
 
   function createExternalIcon() {
-    const icon = document.createElement('i');
-    icon.className = 'fa-solid fa-arrow-up-right-from-square nml-external-icon';
+    const icon = document.createElement('span');
+    icon.className = 'nml-external-icon';
     icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 9 3M4 3h5v5"/></svg>';
     return icon;
   }
 
@@ -101,6 +102,12 @@
       el.classList.contains('proj-featured-link') ||
       el.closest('.pc-links') ||
       el.dataset.mentionCompact === 'true';
+
+    // data-mention="plain": mantém o texto do link, só adiciona o preview
+    if (el.dataset.mention === 'plain') {
+      el.classList.add('notion-mention--plain');
+      return;
+    }
 
     el.classList.add('notion-mention');
     if (isCompact) el.classList.add('notion-mention--compact');
@@ -302,7 +309,8 @@
       // Rebuild chip text on language change (non-card / non-icon)
       if (
         el.classList.contains('notion-mention--card') ||
-        el.classList.contains('notion-mention--icon')
+        el.classList.contains('notion-mention--icon') ||
+        el.classList.contains('notion-mention--plain')
       ) {
         return;
       }
@@ -314,7 +322,7 @@
   function init() {
     const catalog = window.LINK_PREVIEWS || {};
     document.querySelectorAll('a[href]').forEach((a) => {
-      if (a.closest('#cform-error')) return;
+      if (a.closest('#cform-error') || a.dataset.mention === 'off') return; /* off: link sem chip nem prévia */
       const key = normalizeKey(a.getAttribute('href'));
       if (!key) return;
       if (catalog[key] || getMetadata(a.getAttribute('href'))) {
@@ -339,7 +347,8 @@
     document.querySelectorAll('a[data-mention-ready="1"]').forEach((el) => {
       if (
         el.classList.contains('notion-mention--card') ||
-        el.classList.contains('notion-mention--icon')
+        el.classList.contains('notion-mention--icon') ||
+        el.classList.contains('notion-mention--plain')
       ) {
         return;
       }

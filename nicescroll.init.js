@@ -8,7 +8,7 @@
 
   if (!$ || !$.fn.niceScroll) return;
 
-  const NAV_OFFSET = 80;
+  const NAV_OFFSET = 114;
 
   /* scrollspeed (roda): controla inércia do mouse — fórmula interna do NiceScroll:
      duração = 80 + (distância / 72) * scrollspeed
@@ -50,13 +50,13 @@
     }
 
     niceInstance = $('body').niceScroll({
-      cursorcolor: '#10b981',
+      cursorcolor: '#2D4047',
       cursorwidth: '5px',
       cursorborder: 'none',
       cursorborderradius: '6px',
       cursoropacitymin: 0,
       cursoropacitymax: 0.75,
-      background: 'rgba(48, 54, 61, 0.15)',
+      background: 'rgba(31, 44, 50, 0.2)',
       autohidemode: 'scroll',
       hidecursordelay: 500,
       smoothscroll: true,
@@ -71,7 +71,7 @@
       cursordragspeed: 0.22,
       horizrailenabled: false,
       railalign: 'right',
-      railoffset: { top: 64 },
+      railoffset: { top: 98 },
       zindex: 90,
       boxzoom: false,
       dblclickzoom: false,
@@ -106,7 +106,28 @@
       api.onscrollend = notifyScroll;
     }
 
+    watchPageHeight();
     return niceInstance;
+  }
+
+  /* O NiceScroll guarda a altura da página e só a remede no resize da janela (o observer
+     interno foi desligado acima). Se a página cresce depois — aba Experiências, fontes,
+     troca de idioma, Turnstile, mensagens do formulário — o limite fica velho e a rolagem
+     trava antes do fim. ResizeObserver só dispara quando a altura muda de fato, não a cada
+     classe adicionada, então não traz de volta o recálculo no meio do scroll. */
+  let heightObserver = null;
+  function watchPageHeight() {
+    if (heightObserver || typeof ResizeObserver === 'undefined') return;
+    let lastHeight = document.body.scrollHeight;
+    /* o ResizeObserver já entrega no máximo um aviso por quadro, depois do layout */
+    heightObserver = new ResizeObserver(function () {
+      const h = document.body.scrollHeight;
+      if (h === lastHeight) return;
+      lastHeight = h;
+      const nice = getNice();
+      if (nice) nice.resize();
+    });
+    heightObserver.observe(document.body);
   }
 
   function anchorDurationForDistance(distance) {
@@ -138,6 +159,7 @@
     const nice = getNice();
     if (nice) nice.remove();
     niceInstance = null;
+    if (heightObserver) { heightObserver.disconnect(); heightObserver = null; }
     $('html').removeClass('nicescroll-enabled');
   }
 
@@ -164,6 +186,16 @@
     }
 
     window.scrollTo({ top: dest, behavior: 'smooth' });
+  };
+
+  /* salto seco, sem animação, usado por baixo do painel da transição de seção. A seção
+     encosta no header: a folga de 16px da rolagem suave aqui só mostraria a seção anterior */
+  window.portfolioJumpToSection = function (el) {
+    if (!el) return;
+    const nav = document.getElementById('navbar');
+    const top = Math.max(0, el.getBoundingClientRect().top + portfolioGetScrollTop() - (nav ? nav.offsetHeight : NAV_OFFSET));
+    const nice = getNice();
+    if (nice) nice.setScrollTop(top); else window.scrollTo(0, top);
   };
 
   window.portfolioScrollToSection = function (el) {

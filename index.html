@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="is-loading">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfólio profissional de Adriano Abreu de Almeida — Desenvolvedor Full Stack com foco em web, UX e automação com IA." />
-  <title>Adriano Abreu | Desenvolvedor Full Stack</title>
+  <meta name="description" content="Portfólio profissional de Adriano Abreu de Almeida — Desenvolvedor Full Stack e Forward Deployed Engineer com foco em web, UX e automação com IA." />
+  <title>Adriano Abreu | Desenvolvedor Full Stack e Forward Deployed Engineer</title>
 
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
@@ -12,862 +12,551 @@
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
 
-  <!-- Fonts -->
+  <!-- Fonts: Fraunces (títulos) + Hanken Grotesk (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen" />
 </head>
 <body>
 
+  <!-- ░░ LOADER (0 a 100%) ░░ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <p class="loader-name">Adriano Abreu</p>
+      <div class="loader-bar"><span class="loader-fill" id="loader-fill"></span></div>
+      <p class="loader-count"><span id="loader-count">0</span>%</p>
+    </div>
+  </div>
+  <noscript><style>.loader { display: none; } html.is-loading { overflow: auto; } html.is-loading :is(.nav-mark, .nav-name, .nav-end, .dock) { opacity: 1; } .su-t { transform: none; }</style></noscript>
+
   <!-- ░░ NAV ░░ -->
   <nav id="navbar">
-    <div class="nav-inner">
-      <a
-        href="#hero"
-        class="nav-logo"
-        data-i18n-aria="aria.logoHome"
-        aria-label="Adriano Abreu — voltar ao início"
-      >
-        <img
-          src="images/logo-portfolio.png"
-          alt="Adriano Abreu de Almeida"
-          class="nav-logo-img"
-          width="170"
-          height="46"
-          decoding="async"
-        />
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand" data-i18n-aria="aria.logoHome" aria-label="Adriano Abreu — voltar ao início">
+        <img src="images/logo-mark.png" alt="" class="nav-mark" width="40" height="40" decoding="async" />
+        <span class="nav-name">Adriano Abreu</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="#about" data-i18n="nav.about">Sobre</a></li>
-        <li><a href="#skills" data-i18n="nav.skills">Tecnologias</a></li>
-        <li><a href="#process" data-i18n="nav.process">Processo</a></li>
-        <li><a href="#projects" data-i18n="nav.projects">Projetos</a></li>
-        <li><a href="#education" data-i18n="nav.education">Formação</a></li>
-        <li><a href="#contact" class="nav-cta" data-i18n="nav.contact">Contato</a></li>
-      </ul>
+
       <div class="nav-end">
         <div class="lang-switcher" id="lang-switcher" role="group" data-i18n-aria="aria.langGroup" aria-label="Selecionar idioma">
-          <button type="button" class="lang-btn is-active" data-lang="pt-BR" data-i18n-aria="aria.lang.pt" aria-label="Português (Brasil)" aria-pressed="true">
-            <svg class="flag-icon" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009b3a"/><polygon points="10,2.2 17.2,7 10,11.8 2.8,7" fill="#fedf00"/><circle cx="10" cy="7" r="2.3" fill="#002776"/></svg>
-          </button>
-          <button type="button" class="lang-btn" data-lang="en" data-i18n-aria="aria.lang.en" aria-label="English" aria-pressed="false">
-            <svg class="flag-icon" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#b22234"/><rect y="2" width="20" height="2" fill="#fff"/><rect y="6" width="20" height="2" fill="#fff"/><rect y="10" width="20" height="2" fill="#fff"/><rect width="8" height="7.6" fill="#3c3b6e"/></svg>
-          </button>
-          <button type="button" class="lang-btn" data-lang="es" data-i18n-aria="aria.lang.es" aria-label="Español" aria-pressed="false">
-            <svg class="flag-icon" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#c60b1e"/><rect y="3.5" width="20" height="7" fill="#ffc400"/></svg>
-          </button>
+          <button type="button" class="lang-btn is-active" data-lang="pt-BR" data-i18n-aria="aria.lang.pt" aria-label="Português (Brasil)" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" data-i18n-aria="aria.lang.en" aria-label="English" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" data-i18n-aria="aria.lang.es" aria-label="Español" aria-pressed="false">ES</button>
         </div>
-        <button class="hamburger" id="hamburger" data-i18n-aria="aria.menu" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
+        <a href="#contact" class="btn nav-cta" data-drawer-open><span data-i18n="nav.contact">Contato</span></a>
       </div>
     </div>
   </nav>
 
+  <!-- dock: as seções da página, fixo embaixo; as palavras crescem perto do cursor -->
+  <nav class="dock" id="dock" data-i18n-aria="aria.dock" aria-label="Seções do site">
+    <ul>
+      <li><a href="#about" data-i18n="nav.about">Sobre</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">Projetos</a></li>
+      <li><a href="#process" data-i18n="nav.process">Processo</a></li>
+      <li><a href="#education" data-i18n="nav.education">Formação</a></li>
+      <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+      <span class="dock-ind" aria-hidden="true"></span>
+    </ul>
+  </nav>
+
+  <!-- transição de seção (ref. Autopilot): escurecimento, moldura arredondada e painel pontilhado com a marca -->
+  <div class="tr" id="tr" aria-hidden="true">
+    <div class="tr-dim"></div>
+    <div class="tr-panel">
+      <div class="tr-dots"></div>
+      <span class="tr-mark"><img src="images/logo-mark.png" alt="" width="60" height="60" decoding="async" /></span>
+    </div>
+    <div class="tr-frame"></div>
+  </div>
+
   <!-- ░░ HERO ░░ -->
   <section id="hero">
-    <div class="grid-bg"></div>
-    <div class="hero-inner">
-      <div class="hero-text">
-        <p class="hero-greeting mono">
-          <span class="accent">$</span> <span data-i18n="hero.greeting">quem sou eu?</span>
-        </p>
-        <h1>
-          Adriano<br />
-          <span class="gradient-text">Abreu de Almeida</span>
-        </h1>
-        <div class="hero-role">
-          <span class="mono accent">//</span>
-          <span id="typewriter"></span>
-          <span class="cursor-blink">|</span>
-        </div>
-        <p class="hero-desc" data-i18n-html="hero.desc">
-          Desenvolvedor Full Stack de <span class="accent">Salvador / BA</span>.
-          Construo projetos Web com foco em performance, UX e automação inteligente com o uso de IA —
+    <div class="container hero-inner">
+      <div class="hero-head">
+        <p class="hero-kicker"><span class="sr-only" data-i18n="hero.kicker">Desenvolvedor full stack e forward deployed engineer em Salvador, Bahia</span><span class="scramble" aria-hidden="true">Desenvolvedor full stack e forward deployed engineer em Salvador, Bahia</span></p>
+        <h1 class="hero-name slide-up"><span class="su-w"><span class="su-t" style="--i:0">Adriano</span></span><br /><span class="su-w"><span class="su-t" style="--i:1">Abreu</span></span> <span class="su-w"><span class="su-t" style="--i:2">de</span></span><br /><span class="su-w"><span class="su-t" style="--i:3">Almeida</span></span></h1>
+      </div>
+      <img src="images/adriano.png" alt="Adriano Abreu de Almeida" class="hero-portrait" width="416" height="520" />
+      <div class="hero-body">
+        <hr class="hero-rule" />
+        <p class="hero-lead" data-i18n="hero.lead">
+          Construo sistemas web e automações com IA para negócios que precisam de resultado:
           do front-end responsivo ao back-end orientado a dados.
         </p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">
-            <i class="fa-solid fa-folder-open"></i> <span data-i18n="hero.btn.projects">Ver projetos</span>
-          </a>
-          <a href="#contact" class="btn btn-ghost">
-            <i class="fa-solid fa-paper-plane"></i> <span data-i18n="hero.btn.contact">Entre em contato</span>
-          </a>
-        </div>
-        <div class="hero-socials">
-          <a href="https://linkedin.com/in/adrianoabreuti" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-          <a href="https://github.com/ZadriW" target="_blank" rel="noopener" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="https://wa.me/+5571985566643?text=Ol%C3%A1,%20gostaria%20de%20tirar%20meu%20projeto%20do%20papel!" target="_blank" rel="noopener" aria-label="WhatsApp" data-i18n-wa>
-            <i class="fa-brands fa-whatsapp"></i>
-          </a>
+          <a href="#projects" class="btn btn-primary" data-i18n="hero.btn.projects">Ver projetos</a>
+          <ul class="hero-links">
+            <li><a class="hero-link" href="https://github.com/ZadriW" target="_blank" rel="noopener" data-mention="off" aria-label="GitHub" style="--icon:url(images/tech/github.svg);--c:var(--text)"><i aria-hidden="true"></i></a></li>
+            <li><a class="hero-link" href="https://wa.me/+5571985566643?text=Ol%C3%A1,%20gostaria%20de%20tirar%20meu%20projeto%20do%20papel!" target="_blank" rel="noopener" data-i18n-wa data-mention="off" aria-label="WhatsApp" style="--icon:url(images/tech/whatsapp.svg);--c:#1DA851"><i aria-hidden="true"></i></a></li>
+            <li><a class="hero-link" href="mailto:adrianoabreudealmeida@gmail.com" data-mention="off" data-i18n-aria="contact.email" aria-label="E-mail" style="--icon:url(images/tech/gmail.svg);--c:#EA4335"><i aria-hidden="true"></i></a></li>
+          </ul>
         </div>
       </div>
-      <div class="hero-photo-wrap">
-        <div class="photo-ring"></div>
-        <div class="photo-glow"></div>
-        <img src="images/adriano.png" alt="Adriano Abreu de Almeida" class="hero-photo" />
-        <div class="photo-badge">
-          <i class="fa-solid fa-code"></i>
-          <span data-i18n="hero.badge">Full Stack Dev</span>
-        </div>
-      </div>
-    </div>
-    <div class="hero-scroll-hint">
-      <span class="mono" data-i18n="hero.scroll">scroll_down</span>
-      <i class="fa-solid fa-chevron-down"></i>
     </div>
   </section>
 
-  <!-- ░░ ABOUT ░░ -->
-  <section id="about">
-    <div class="section-inner">
-      <div class="section-label mono" data-i18n-html="about.label"><span class="accent">01.</span> sobre</div>
-      <h2 class="section-title" data-i18n="about.title">Quem sou eu</h2>
+  <!-- ░░ SOBRE ░░ -->
+  <section id="about" class="section">
+    <div class="container">
       <div class="about-grid">
+        <div>
+          <h2 class="h2" data-i18n="about.title" data-strip>Quem sou eu</h2>
+          <p class="section-intro" data-i18n="about.intro">Desde 2023 no mercado, desenvolvendo software real e lidando com clientes.</p>
+        </div>
         <div class="about-text">
-          <p data-i18n-html="about.p1">
-            Sou <strong>desenvolvedor Full Stack</strong> com
-            atuação desde 2023 no mercado — desenvolvendo softwares reais, lidando com clientes e
-            traduzindo gargalos de rotina em sistemas, integrações, dashboards e fluxos mais controlados.
+          <p data-i18n="about.p1">
+            Traduzo gargalos de rotina em sistemas, integrações, dashboards e fluxos mais controlados.
+            Minha motivação é criar interfaces que geram resultado e sistemas que funcionam.
           </p>
-          <p data-i18n-html="about.p2">
-            Minha principal motivação é criar <strong>interfaces que geram resultados e sistemas que funcionam</strong>.
-            Tenho interesse especial em UX, SEO, acessibilidade e no uso de
-            <strong>inteligências artificiais</strong> para automatizar processos
-            e criar experiências personalizadas.
+          <p data-i18n="about.p2">
+            Meu foco atual é a automação de processos com IA: mapeio rotinas repetitivas, identifico onde a
+            inteligência artificial gera ganho real e construo integrações que classificam, extraem e organizam
+            informações automaticamente, sem abrir mão do controle humano sobre as decisões.
           </p>
-          <p data-i18n-html="about.p3">
-            Meu foco atual é a <strong>automação de processos com IA</strong>: mapeio rotinas
-            repetitivas, identifico onde a inteligência artificial gera ganho real e construo
-            integrações que classificam, extraem e organizam informações automaticamente —
-            reduzindo trabalho manual, erros operacionais e tempo de resposta, sem abrir mão
-            do controle humano sobre as decisões.
+          <p data-i18n="about.p3">
+            A formação em Engenharia de Software se soma à vivência operacional. Antes de escolher ferramentas,
+            entendo como o cliente recebe demandas, produz, revisa e mede resultado.
           </p>
-          <p data-i18n-html="about.p4">
-            A formação em <strong>Engenharia de Software</strong> se soma à vivência operacional: 
-            Antes de escolher ferramentas, entendo como o cliente recebe demandas, produz, revisa e mede resultado.
-          </p>
-          <div class="about-quick">
-            <div class="quick-item">
-              <i class="fa-solid fa-location-dot accent"></i>
-              <span data-i18n="about.location">Imbuí, Salvador / BA</span>
-            </div>
-            <div class="quick-item">
-              <i class="fa-solid fa-graduation-cap accent"></i>
-              <span data-i18n="about.degree">Eng. Software — UCSAL (2026)</span>
-            </div>
-            <div class="quick-item">
-              <i class="fa-solid fa-language accent"></i>
-              <span data-i18n="about.english">Inglês avançado (técnico e fluente)</span>
-            </div>
-          </div>
-        </div>
-        <div class="about-stats">
-          <div class="stat-card">
-            <span class="stat-num gradient-text">3+</span>
-            <span class="stat-label" data-i18n="about.stat1">Anos de experiência</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num gradient-text">10+</span>
-            <span class="stat-label" data-i18n="about.stat2">Tecnologias dominadas</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num gradient-text">∞</span>
-            <span class="stat-label" data-i18n="about.stat4">Projetos em construção</span>
-          </div>
         </div>
       </div>
+      <ul class="facts">
+        <li>
+          <strong data-i18n="about.fact1.title">Salvador, Bahia</strong>
+          <span data-i18n="about.fact1.desc">Atendo clientes de todo o Brasil, remoto</span>
+        </li>
+        <li>
+          <strong data-i18n="about.fact2.title">Engenharia de Software</strong>
+          <span data-i18n="about.fact2.desc">Universidade Católica do Salvador, conclusão em 2026</span>
+        </li>
+        <li>
+          <strong data-i18n="about.fact3.title">Inglês avançado</strong>
+          <span data-i18n="about.fact3.desc">Leitura técnica e conversação fluente</span>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- ░░ SKILLS ░░ -->
-  <section id="skills">
-    <div class="section-inner">
-      <div class="section-label mono" data-i18n-html="skills.label"><span class="accent">02.</span> tecnologias</div>
-      <h2 class="section-title" data-i18n="skills.title">Stack & Tecnologias</h2>
-      <div class="skills-grid">
-
-        <div class="skill-group">
-          <h3 class="skill-group-title">
-            <i class="fa-solid fa-laptop-code accent"></i> <span data-i18n="skills.frontend">Front-end</span>
-          </h3>
-          <div class="skill-list">
-            <div class="skill-tag"><i class="fa-brands fa-html5"></i> HTML5</div>
-            <div class="skill-tag"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
-            <div class="skill-tag"><i class="fa-brands fa-js"></i> JavaScript</div>
-            <div class="skill-tag"><i class="fa-brands fa-react"></i> React</div>
-            <div class="skill-tag">
-              <svg class="skill-icon-svg" viewBox="0 0 54 33" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M27 0c-7.2 0-11.7 3.6-13.5 10.8 2.7-3.6 5.85-4.95 9.45-4.05 2.054.513 3.522 2.004 5.147 3.653C30.744 13.09 33.808 16.2 40.5 16.2c7.2 0 11.7-3.6 13.5-10.8-2.7 3.6-5.85 4.95-9.45 4.05-2.054-.513-3.522-2.004-5.147-3.653C36.756 3.11 33.692 0 27 0zM13.5 16.2C6.3 16.2 1.8 19.8 0 27c2.7-3.6 5.85-4.95 9.45-4.05 2.054.513 3.522 2.004 5.147 3.653C17.244 29.29 20.308 32.4 27 32.4c7.2 0 11.7-3.6 13.5-10.8-2.7 3.6-5.85 4.95-9.45 4.05-2.054-.513-3.522-2.004-5.147-3.653C23.256 19.31 20.192 16.2 13.5 16.2z"/></svg>
-              TailwindCSS
-            </div>
-            <div class="skill-tag"><i class="fa-brands fa-sass"></i> SASS</div>
-            <div class="skill-tag"><i class="fa-brands fa-bootstrap"></i> Bootstrap</div>
-            <div class="skill-tag">jQuery</div>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <h3 class="skill-group-title">
-            <i class="fa-solid fa-server accent"></i> <span data-i18n="skills.backend">Back-end</span>
-          </h3>
-          <div class="skill-list">
-            <div class="skill-tag"><i class="fa-brands fa-python"></i> Python</div>
-            <div class="skill-tag">Flask</div>
-            <div class="skill-tag"><i class="fa-brands fa-node-js"></i> Node.js</div>
-            <div class="skill-tag">GraphQL</div>
-            <div class="skill-tag">Jinja2</div>
-            <div class="skill-tag">Scriban</div>
-            <div class="skill-tag">REST APIs</div>
-            <div class="skill-tag">Gunicorn</div>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <h3 class="skill-group-title">
-            <i class="fa-solid fa-database accent"></i> <span data-i18n="skills.data">Dados & Infra</span>
-          </h3>
-          <div class="skill-list">
-            <div class="skill-tag">SQLite</div>
-            <div class="skill-tag">SQL</div>
-            <div class="skill-tag" data-i18n="skills.dataModeling">Modelagem de Dados</div>
-            <div class="skill-tag"><i class="fa-brands fa-aws"></i> AWS</div>
-            <div class="skill-tag" data-i18n="skills.cloudFoundation">Cloud</div>
-            <div class="skill-tag"><i class="fa-brands fa-git-alt"></i> Git</div>
-            <div class="skill-tag"><i class="fa-brands fa-github"></i> GitHub</div>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <h3 class="skill-group-title">
-            <i class="fa-solid fa-robot accent"></i> <span data-i18n="skills.ai">IA & Automação</span>
-          </h3>
-          <div class="skill-list">
-            <div class="skill-tag">OpenAI API</div>
-            <div class="skill-tag">Claude API</div>
-            <div class="skill-tag" data-i18n="skills.ml">Machine Learning</div>
-            <div class="skill-tag" data-i18n="skills.promptEng">Prompt Engineering</div>
-            <div class="skill-tag" data-i18n="skills.processAuto">Automação de processos</div>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <h3 class="skill-group-title">
-            <i class="fa-solid fa-palette accent"></i> <span data-i18n="skills.ux">UX & CMS</span>
-          </h3>
-          <div class="skill-list">
-            <div class="skill-tag"><i class="fa-brands fa-wordpress"></i> WordPress</div>
-            <div class="skill-tag">UX Design</div>
-            <div class="skill-tag">SEO</div>
-            <div class="skill-tag" data-i18n="skills.accessibility">Acessibilidade</div>
-            <div class="skill-tag" data-i18n="skills.responsive">Design Responsivo</div>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <h3 class="skill-group-title">
-            <i class="fa-solid fa-plug accent"></i> <span data-i18n="skills.integrations">Integrações</span>
-          </h3>
-          <div class="skill-list">
-            <div class="skill-tag" data-i18n="skills.paymentGateways">Gateways de pagamento</div>
-            <div class="skill-tag">Flask-WTF / CSRF</div>
-            <div class="skill-tag">WSGI / Gunicorn</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ░░ PROCESS ░░ -->
-  <section id="process">
-    <div class="section-inner">
-      <div class="section-label mono" data-i18n-html="process.label"><span class="accent">03.</span> processo</div>
-      <h2 class="section-title" data-i18n="process.title">Como eu trabalho</h2>
-      <p class="process-sub" data-i18n="process.sub">
-        Do primeiro contato ao suporte contínuo — um fluxo claro para transformar
-        requisições em produtos digitais que funcionam de verdade.
-      </p>
-
-      <div class="stepper">
-        <div class="stepper-track" aria-hidden="true"></div>
-
-        <div class="stepper-step">
-          <div class="stepper-node">
-            <span class="stepper-num mono">01</span>
-            <i class="fa-solid fa-comments stepper-icon"></i>
-          </div>
-          <div class="stepper-content">
-            <h3 class="stepper-title" data-i18n="process.s1.title">Entendimento da requisição</h3>
-            <p class="stepper-desc" data-i18n="process.s1.desc">
-              Escuto o cliente, compreendo o problema real e levanto requisitos
-              funcionais e técnicos. Alinho expectativas, prazo e escopo antes
-              de qualquer implementação.
-            </p>
-          </div>
-        </div>
-
-        <div class="stepper-step">
-          <div class="stepper-node">
-            <span class="stepper-num mono">02</span>
-            <i class="fa-solid fa-sitemap stepper-icon"></i>
-          </div>
-          <div class="stepper-content">
-            <h3 class="stepper-title" data-i18n="process.s2.title">Planejamento & arquitetura</h3>
-            <p class="stepper-desc" data-i18n="process.s2.desc">
-              Defino a stack ideal, estruturo o banco de dados, desenho fluxos
-              de usuário e organizo sprints. Prototipo interfaces e valido a
-              direção com o cliente.
-            </p>
-          </div>
-        </div>
-
-        <div class="stepper-step">
-          <div class="stepper-node">
-            <span class="stepper-num mono">03</span>
-            <i class="fa-solid fa-code stepper-icon"></i>
-          </div>
-          <div class="stepper-content">
-            <h3 class="stepper-title" data-i18n="process.s3.title">Desenvolvimento & entrega</h3>
-            <p class="stepper-desc" data-i18n="process.s3.desc">
-              Construo front-end e back-end em ciclos iterativos, com versionamento
-              Git, testes e entregas parciais. Cada etapa é revisada antes de
-              avançar para a próxima.
-            </p>
-          </div>
-        </div>
-
-        <div class="stepper-step">
-          <div class="stepper-node">
-            <span class="stepper-num mono">04</span>
-            <i class="fa-solid fa-headset stepper-icon"></i>
-          </div>
-          <div class="stepper-content">
-            <h3 class="stepper-title" data-i18n="process.s4.title">Acompanhamento & suporte</h3>
-            <p class="stepper-desc" data-i18n="process.s4.desc">
-              Após o deploy, monitoro o sistema, corrijo falhas, implemento
-              melhorias e mantenho comunicação ativa — garantindo que o produto
-              continue evoluindo junto com o negócio.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ░░ PROJECTS ░░ -->
-  <section id="projects">
-    <div class="section-inner">
-      <div class="section-label mono" data-i18n-html="proj.label"><span class="accent">04.</span> projetos</div>
-      <h2 class="section-title" data-i18n="proj.title">Projetos em Destaque</h2>
-
-      <!-- Featured: GoSell -->
-      <div class="project-featured">
-        <a
-          href="https://github.com/ZadriW/gosell-demo"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="proj-featured-link"
-          title="github.com/ZadriW/gosell-demo"
-          data-i18n-aria="proj.featured.linkAria"
-          aria-label="Ver repositório no GitHub — GoSell Demo"
-        ><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        <div class="project-featured-info">
-          <p class="proj-label mono" data-i18n-html="proj.featured.label"><span class="accent">// projeto em destaque</span></p>
-          <h3 class="proj-title" data-i18n="proj.featured.title">Dashboard de Eventos — Vendas e operação em eventos comerciais</h3>
-          <div class="proj-desc-card">
-            <p data-i18n-html="proj.featured.p1">
-              Plataforma web pensada para
-              <strong>feiras, congressos e ações comerciais odontológicas</strong>. Cada evento
-              funciona como uma unidade independente: com seu próprio catálogo, estoque, equipe de
-              vendedores e promoções — tudo organizado em um só lugar.
-            </p>
-            <p data-i18n-html="proj.featured.p2">
-              Na prática, o vendedor usa tablet, celular ou computador para montar o pedido do
-              cliente, aplicar descontos, registrar o pagamento e emitir o comprovante. O
-              administrador acompanha vendas, estoque e resultados financeiros em tempo real —
-              do cadastro do evento até o fechamento do caixa.
-            </p>
-          </div>
-          <div class="proj-tech-row">
-            <span>Python</span><span>Flask</span><span>SQLite</span>
-            <span>JavaScript</span><span>CSS</span>
-          </div>
-        </div>
-        <div class="project-featured-visual">
-          <div class="proj-flow">
-            <p class="proj-flow-label mono"><span class="accent">//</span> <span data-i18n="proj.flow.label">fluxo do sistema</span></p>
-            <div class="proj-arch">
-              <div class="arch-item">
-                <span class="arch-icon"><i class="fa-solid fa-laptop"></i></span>
-                <span data-i18n="proj.arch1">Vendedor vende</span>
-              </div>
-              <div class="arch-arrow">→</div>
-              <div class="arch-item">
-                <span class="arch-icon"><i class="fa-solid fa-database"></i></span>
-                <span data-i18n="proj.arch2">Sistema registra</span>
-              </div>
-              <div class="arch-arrow">→</div>
-              <div class="arch-item">
-                <span class="arch-icon"><i class="fa-solid fa-file-invoice"></i></span>
-                <span data-i18n="proj.arch3">Admin acompanha</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-features">
-          <div class="pf-item">
-            <i class="fa-solid fa-calendar-days accent"></i>
-            <div>
-              <strong data-i18n="proj.f1.title">Organização por evento</strong>
-              <span data-i18n="proj.f1.desc">Cada feira ou congresso tem catálogo, estoque, vendedores e promoções próprios — sem misturar dados entre ações</span>
-            </div>
-          </div>
-          <div class="pf-item">
-            <i class="fa-solid fa-store accent"></i>
-            <div>
-              <strong data-i18n="proj.f2.title">Vendas no balcão</strong>
-              <span data-i18n="proj.f2.desc">Catálogo responsivo, carrinho de compras, checkout e confirmação de pagamento — funciona em PC, tablet e celular</span>
-            </div>
-          </div>
-          <div class="pf-item">
-            <i class="fa-solid fa-tags accent"></i>
-            <div>
-              <strong data-i18n="proj.f3.title">Promoções automáticas</strong>
-              <span data-i18n="proj.f3.desc">Descontos, combos e ofertas especiais aplicados automaticamente no carrinho, com o mesmo valor na tela e na cobrança</span>
-            </div>
-          </div>
-          <div class="pf-item">
-            <i class="fa-solid fa-boxes-stacked accent"></i>
-            <div>
-              <strong data-i18n="proj.f4.title">Controle de estoque</strong>
-              <span data-i18n="proj.f4.desc">Entradas, saídas e ajustes registrados com histórico completo — o estoque só é atualizado quando a venda é confirmada</span>
-            </div>
-          </div>
-          <div class="pf-item">
-            <i class="fa-solid fa-users accent"></i>
-            <div>
-              <strong data-i18n="proj.f5.title">Dois painéis de acesso</strong>
-              <span data-i18n="proj.f5.desc">Painel do vendedor para vender e acompanhar pedidos; painel admin para gerenciar eventos, produtos, equipe e finanças</span>
-            </div>
-          </div>
-          <div class="pf-item">
-            <i class="fa-solid fa-chart-line accent"></i>
-            <div>
-              <strong data-i18n="proj.f6.title">Relatórios financeiros</strong>
-              <span data-i18n="proj.f6.desc">Visão de vendas por período, histórico de transações e exportação de relatórios em PDF para fechamento do evento</span>
-            </div>
-          </div>
-        </div>
+  <!-- ░░ PROJETOS ░░ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-head section-head--projects">
+        <h2 class="h1" data-i18n-html="proj.title" data-strip>Projetos que resolvem<br />rotina</h2>
+        <p class="section-sub" data-i18n="proj.sub">Sistemas em produção para comércio, eventos e operação jurídica. Cada um nasceu de um gargalo real.</p>
       </div>
 
-      <!-- Embaixador Master spotlight -->
-      <div class="project-spotlight">
-        <div class="ps-main">
-          <div class="ps-header">
-            <div class="ps-badge mono">
-              <i class="fa-solid fa-trophy accent" aria-hidden="true"></i>
-              <span data-i18n="proj.emb.badge">programa de embaixadores</span>
-            </div>
-            <div class="pc-links">
-              <a
-                href="https://dentalodm.com.br"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="dentalodm.com.br"
-                data-i18n-aria="proj.emb.linkAria"
-                aria-label="Abrir Embaixador Master em dentalodm.com.br"
-              ><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <h3 class="ps-title" data-i18n="proj.emb.title">Embaixador Master — Ranking, cupons e metas de prêmio</h3>
-          <p class="ps-desc" data-i18n-html="proj.emb.desc">
-            Plataforma web do programa de embaixadores da <strong>Dental Odonto Master</strong>,
-            hospedada em <strong>dentalodm.com.br</strong>. Cada embaixador recebe um cupom exclusivo,
-            acompanha vendas e listas em tempo real — enquanto o admin gerencia cadastros, notas fiscais e exportações.
-          </p>
-          <div class="pc-stack ps-stack">
-            <span>Python</span><span>Flask</span><span>SQLAlchemy</span>
-            <span>SQLite</span><span>JavaScript</span><span>Waitress</span>
-          </div>
-        </div>
-        <ul class="ps-features">
-          <li>
-            <i class="fa-solid fa-ticket accent" aria-hidden="true"></i>
-            <div>
-              <strong data-i18n="proj.emb.f1.title">Cupom exclusivo</strong>
-              <span data-i18n="proj.emb.f1.desc">Código ODONTO… gerado por embaixador, com cópia rápida e atualização automática no painel</span>
+      <!-- Projetos: carrossel de cards com arrasto (rolagem horizontal nativa + inércia no mouse) -->
+      <div class="carousel" data-i18n-aria="proj.list.aria" aria-label="Lista de projetos">
+        <ul class="cards">
+          <li class="card card--jade">
+            <figure class="card-shot"><img src="images/projects/gosell.png" alt="" loading="lazy" onerror="this.remove()" /></figure>
+            <div class="card-body">
+            <h3 class="work-name" data-i18n="proj.featured.title">Dashboard de eventos comerciais</h3>
+            <p class="work-desc" data-i18n="proj.featured.desc">Dental Odonto Master, 2025. Plataforma para feiras, congressos e ações comerciais odontológicas. Cada evento é uma unidade independente, com catálogo, estoque, equipe de vendedores e promoções. O vendedor fecha o pedido no tablet; o administrador acompanha vendas e caixa em tempo real.</p>
+            <ul class="tags"><li>Python</li><li>Flask</li><li>SQLite</li><li>JavaScript</li></ul>
+            <a href="https://github.com/ZadriW/gosell-demo" target="_blank" rel="noopener noreferrer" class="link work-link" data-mention="plain" data-i18n-aria="proj.featured.linkAria" aria-label="Ver repositório no GitHub — GoSell Demo">github.com/ZadriW/gosell-demo</a>
             </div>
           </li>
-          <li>
-            <i class="fa-solid fa-medal accent" aria-hidden="true"></i>
-            <div>
-              <strong data-i18n="proj.emb.f2.title">Ranking Top 3</strong>
-              <span data-i18n="proj.emb.f2.desc">Competição por volume de vendas com badges ouro, prata e bronze atualizados via API</span>
+          <li class="card card--raised">
+            <figure class="card-shot"><img src="images/projects/odontomaster.png" alt="" loading="lazy" onerror="this.remove()" /></figure>
+            <div class="card-body">
+            <h3 class="work-name" data-i18n="proj.p1.title">E-commerce Odonto Master</h3>
+            <p class="work-desc" data-i18n="proj.p1.desc">Loja com catálogo dinâmico, carrinho e checkout integrados à Wake Commerce via GraphQL. Interface orientada a conversão.</p>
+            <ul class="tags"><li>TailwindCSS</li><li>GraphQL</li><li>Scriban</li><li>JavaScript</li></ul>
+            <a href="https://odontomaster.com.br" target="_blank" rel="noopener noreferrer" class="link work-link" data-mention="plain" data-i18n-aria="proj.p1.linkAria" aria-label="Visitar site da Dental Odonto Master">odontomaster.com.br</a>
             </div>
           </li>
-          <li>
-            <i class="fa-solid fa-bullseye accent" aria-hidden="true"></i>
-            <div>
-              <strong data-i18n="proj.emb.f3.title">Meta de prêmio</strong>
-              <span data-i18n="proj.emb.f3.desc">Barra de progresso com milestones 10k–50k para acompanhar o caminho até a premiação</span>
+          <li class="card card--mint">
+            <figure class="card-shot"><img src="images/projects/minhas-financas.png" alt="" loading="lazy" onerror="this.remove()" /></figure>
+            <div class="card-body">
+            <h3 class="work-name" data-i18n="proj.p3.title">Minhas Finanças</h3>
+            <p class="work-desc" data-i18n="proj.p3.desc">Controle financeiro pessoal com dashboard, carteira de investimentos e relatórios. Sem backend: dados no navegador, backup em JSON e CSV.</p>
+            <ul class="tags"><li>JavaScript</li><li>Chart.js</li><li>localStorage</li></ul>
+            <a href="https://minhas-financas-sand-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="link work-link" data-mention="plain" data-i18n-aria="proj.p3.linkAria" aria-label="Abrir Minhas Finanças">minhas-financas-sand-one.vercel.app</a>
             </div>
           </li>
-          <li>
-            <i class="fa-solid fa-id-card accent" aria-hidden="true"></i>
-            <div>
-              <strong data-i18n="proj.emb.f4.title">Login por CPF</strong>
-              <span data-i18n="proj.emb.f4.desc">Acesso seguro do embaixador com sessão Flask e senha hasheada (Werkzeug)</span>
+          <li class="card card--forest">
+            <figure class="card-shot"><img src="images/projects/aut-trafego.png" alt="" loading="lazy" onerror="this.remove()" /></figure>
+            <div class="card-body">
+            <h3 class="work-name" data-i18n="proj.p4.title">Tráfego Autopilot</h3>
+            <p class="work-desc" data-i18n="proj.p4.desc">Painel de tráfego pago para agências: campanhas, métricas do perfil e inteligência de nicho de cada cliente em um só lugar, com rotinas automáticas executadas por IA.</p>
+            <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Recharts</li><li>Claude API</li></ul>
+            <a href="https://aut-trafego.vercel.app/" target="_blank" rel="noopener noreferrer" class="link work-link" data-mention="plain" data-i18n-aria="proj.p4.linkAria" aria-label="Abrir Tráfego Autopilot">aut-trafego.vercel.app</a>
             </div>
           </li>
-          <li>
-            <i class="fa-solid fa-user-shield accent" aria-hidden="true"></i>
-            <div>
-              <strong data-i18n="proj.emb.f5.title">Painel admin completo</strong>
-              <span data-i18n="proj.emb.f5.desc">CRUD de embaixadores, registro de listas com NF, histórico de alterações e busca/ordenação</span>
+          <li class="card card--sand">
+            <figure class="card-shot"><img src="images/projects/juridico.png" alt="" loading="lazy" onerror="this.remove()" /></figure>
+            <div class="card-body">
+            <h3 class="work-name" data-i18n="proj.p5.title">Jurídico interno</h3>
+            <p class="work-desc" data-i18n="proj.p5.desc">Painel para o jurídico de um grupo de empresas: processos com escritórios externos, solicitações, prazos, certidões com validade, custas e valores recuperados, com avisos pelo Telegram.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Supabase</li><li>Vite</li></ul>
+            <span class="work-link work-link--muted" data-i18n="proj.p2.link">Projeto interno</span>
             </div>
           </li>
-          <li>
-            <i class="fa-solid fa-file-export accent" aria-hidden="true"></i>
-            <div>
-              <strong data-i18n="proj.emb.f6.title">Exportação operacional</strong>
-              <span data-i18n="proj.emb.f6.desc">Relatórios em PDF (jsPDF) e CSV para gestão comercial do programa</span>
+          <li class="card card--surface">
+            <figure class="card-shot"><img src="images/projects/horus.png" alt="" loading="lazy" onerror="this.remove()" /></figure>
+            <div class="card-body">
+            <h3 class="work-name" data-i18n="proj.p2.title">Horus, processos judiciais</h3>
+            <p class="work-desc" data-i18n="proj.p2.desc">Integração e automação do cadastro de processos na startup Horus (2023 a 2025): ingestão automatizada no back-end e interfaces de operação no front-end.</p>
+            <ul class="tags"><li>JavaScript</li><li>APIs</li><li>Bootstrap</li></ul>
+            <span class="work-link work-link--muted" data-i18n="proj.p2.link">Projeto interno</span>
             </div>
           </li>
         </ul>
-      </div>
-
-      <!-- Other projects grid -->
-      <div class="projects-grid">
-
-        <div class="project-card">
-          <div class="pc-header">
-            <i class="fa-solid fa-folder-open accent pc-icon"></i>
-            <div class="pc-links">
-              <a
-                href="https://odontomaster.com.br"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="odontomaster.com.br"
-                data-i18n-aria="proj.p1.linkAria"
-                aria-label="Visitar site da Dental Odonto Master"
-              ><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <h3 class="pc-title" data-i18n="proj.p1.title">E-commerce Odonto Master</h3>
-          <p class="pc-desc" data-i18n="proj.p1.desc">
-            Sistema de e-commerce completo para a Dental Odonto Master com
-            catálogo dinâmico, carrinho, checkout e integração à Wake Commerce
-            Storefront API via GraphQL. Interface estilizada com TailwindCSS
-            e foco total em conversão e UX.
-          </p>
-          <div class="pc-stack">
-            <span>TailwindCSS</span><span>GraphQL</span><span>Scriban</span><span>JavaScript</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="pc-header">
-            <i class="fa-solid fa-folder-open accent pc-icon"></i>
-            <div class="pc-links">
-              <a
-                href="https://minhas-financas-sand-one.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Minhas Finanças"
-                data-i18n-aria="proj.p3.linkAria"
-                aria-label="Abrir Minhas Finanças"
-              ><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <h3 class="pc-title" data-i18n="proj.p3.title">Minhas Finanças</h3>
-          <p class="pc-desc" data-i18n-html="proj.p3.desc">
-            Aplicação web de <strong>controle financeiro pessoal</strong> com dashboard,
-            transações, carteira de investimentos e relatórios. Desenvolvida sem backend —
-            dados persistem no navegador via localStorage, com gráficos interativos,
-            salário automático, backup JSON/CSV e interface responsiva.
-          </p>
-          <div class="pc-stack">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Chart.js</span><span>localStorage</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="pc-header">
-            <i class="fa-solid fa-folder-open accent pc-icon"></i>
-          </div>
-          <h3 class="pc-title" data-i18n="proj.p2.title">Horus — Processos judiciais</h3>
-          <p class="pc-desc" data-i18n-html="proj.p2.desc">
-            Plataforma desenvolvida na startup Horus (2023–2025) para
-            <strong>integração e automação do cadastro de processos judiciais</strong>.
-            No back-end, construí fluxos de ingestão e registro automatizado;
-            no front-end, interfaces responsivas para operação, consulta e
-            acompanhamento — reduzindo trabalho manual e erros no fluxo jurídico.
-          </p>
-          <div class="pc-stack">
-            <span>JavaScript</span><span>APIs</span><span>Automação</span>
-            <span>HTML</span><span>CSS</span><span>Bootstrap</span>
-          </div>
-        </div>
-
+        <div class="drag-cursor" aria-hidden="true" data-i18n="proj.drag">Arraste</div>
       </div>
     </div>
   </section>
 
-  <!-- ░░ EDUCATION ░░ -->
-  <section id="education">
-    <div class="section-inner">
-      <div class="section-label mono" data-i18n-html="edu.label"><span class="accent">05.</span> formação</div>
-      <h2 class="section-title" data-i18n="edu.title">Educação & Certificações</h2>
-      <div class="edu-grid">
+  <!-- ░░ PROCESSO ░░ -->
+  <section id="process" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="h2" data-i18n="process.title" data-strip>Como eu trabalho</h2>
+        <p class="section-sub" data-i18n="process.sub">Do gargalo na operação à página que apresenta sua empresa: um caminho curto entre o seu problema e o resultado.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <div class="step-media"><video class="step-video" muted loop playsinline preload="metadata" poster="images/process/diagnostico.png" aria-hidden="true" tabindex="-1"><source src="images/process/diagnostico.webm" type="video/webm" /><source src="images/process/diagnostico.mp4" type="video/mp4" /></video></div>
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3 data-i18n="process.s1.title">Diagnóstico</h3>
+          <p data-i18n="process.s1.desc">Começo pelo seu negócio, não pela tecnologia. Entendo onde tempo e dinheiro estão escapando e mapeio o processo do jeito que ele acontece hoje.</p>
+        </li>
+        <li>
+          <div class="step-media"><video class="step-video" muted loop playsinline preload="metadata" poster="images/process/desenho.png" aria-hidden="true" tabindex="-1"><source src="images/process/desenho.webm" type="video/webm" /><source src="images/process/desenho.mp4" type="video/mp4" /></video></div>
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3 data-i18n="process.s2.title">Desenho</h3>
+          <p data-i18n="process.s2.desc">Mostro o que vale automatizar, onde a inteligência artificial traz ganho de verdade e o que deve continuar nas mãos da sua equipe. Você aprova o caminho antes de qualquer investimento.</p>
+        </li>
+        <li>
+          <div class="step-media"><video class="step-video" muted loop playsinline preload="metadata" poster="images/process/construcao.png" aria-hidden="true" tabindex="-1"><source src="images/process/construcao.webm" type="video/webm" /><source src="images/process/construcao.mp4" type="video/mp4" /></video></div>
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3 data-i18n="process.s3.title">Construção</h3>
+          <p data-i18n="process.s3.desc">Entrego a solução pronta para usar: uma automação que acaba com tarefas repetitivas, um sistema sob medida ou uma landing page profissional, feitos com IA e código de qualidade.</p>
+        </li>
+        <li>
+          <div class="step-media"><video class="step-video" muted loop playsinline preload="metadata" poster="images/process/resultado.png" aria-hidden="true" tabindex="-1"><source src="images/process/resultado.webm" type="video/webm" /><source src="images/process/resultado.mp4" type="video/mp4" /></video></div>
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3 data-i18n="process.s4.title">Resultado</h3>
+          <p data-i18n="process.s4.desc">Depois da entrega, acompanho o uso, ajusto o que for preciso e deixo sua equipe segura com a ferramenta. O que importa é o ganho aparecer no dia a dia.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-        <div class="edu-card main-edu">
-          <div class="edu-icon-wrap">
-            <i class="fa-solid fa-university"></i>
-          </div>
-          <div class="edu-content">
-            <h3 data-i18n="edu.degree">Engenharia de Software</h3>
-            <p class="edu-institution" data-i18n="edu.institution">Universidade Católica do Salvador — UCSAL</p>
-            <p class="edu-period mono" data-i18n-html="edu.period"><span class="accent">2022</span> → <span class="accent">dez/2026</span></p>
-            <p class="edu-desc" data-i18n="edu.desc">
-              Formação em engenharia de software com foco em desenvolvimento de sistemas,
-              estruturas de dados, arquitetura de software, banco de dados e engenharia de requisitos.
-            </p>
+  <!-- ░░ TECNOLOGIAS ░░ -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="h2" data-i18n="skills.title">Tecnologias</h2>
+        <p class="section-sub" data-i18n="skills.sub">Ferramentas que uso em produção. Escolho pela demanda do projeto, não pela moda.</p>
+      </div>
+      <ul class="tech-grid">
+        <li class="tech" style="--c:#E34F26"><span class="tech-icon" style="--icon:url(images/tech/html5.svg)"></span><span class="tech-name">HTML5</span></li>
+        <li class="tech" style="--c:#7C4DBD"><span class="tech-icon" style="--icon:url(images/tech/css.svg)"></span><span class="tech-name">CSS</span></li>
+        <li class="tech" style="--c:#F7DF1E"><span class="tech-icon" style="--icon:url(images/tech/javascript.svg)"></span><span class="tech-name">JavaScript</span></li>
+        <li class="tech" style="--c:#61DAFB"><span class="tech-icon" style="--icon:url(images/tech/react.svg)"></span><span class="tech-name">React</span></li>
+        <li class="tech" style="--c:#06B6D4"><span class="tech-icon" style="--icon:url(images/tech/tailwindcss.svg)"></span><span class="tech-name">Tailwind CSS</span></li>
+        <li class="tech" style="--c:#CC6699"><span class="tech-icon" style="--icon:url(images/tech/sass.svg)"></span><span class="tech-name">Sass</span></li>
+        <li class="tech" style="--c:#7952B3"><span class="tech-icon" style="--icon:url(images/tech/bootstrap.svg)"></span><span class="tech-name">Bootstrap</span></li>
+        <li class="tech" style="--c:#2F8ED1"><span class="tech-icon" style="--icon:url(images/tech/jquery.svg)"></span><span class="tech-name">jQuery</span></li>
+        <li class="tech" style="--c:#3776AB"><span class="tech-icon" style="--icon:url(images/tech/python.svg)"></span><span class="tech-name">Python</span></li>
+        <li class="tech" style="--c:#3BABC3"><span class="tech-icon" style="--icon:url(images/tech/flask.svg)"></span><span class="tech-name">Flask</span></li>
+        <li class="tech" style="--c:#5FA04E"><span class="tech-icon" style="--icon:url(images/tech/nodedotjs.svg)"></span><span class="tech-name">Node.js</span></li>
+        <li class="tech" style="--c:#E10098"><span class="tech-icon" style="--icon:url(images/tech/graphql.svg)"></span><span class="tech-name">GraphQL</span></li>
+        <li class="tech" style="--c:#B41717"><span class="tech-icon" style="--icon:url(images/tech/jinja.svg)"></span><span class="tech-name">Jinja</span></li>
+        <li class="tech" style="--c:#499848"><span class="tech-icon" style="--icon:url(images/tech/gunicorn.svg)"></span><span class="tech-name">Gunicorn</span></li>
+        <li class="tech" style="--c:#0F80CC"><span class="tech-icon" style="--icon:url(images/tech/sqlite.svg)"></span><span class="tech-name">SQLite</span></li>
+        <li class="tech" style="--c:#F03C2E"><span class="tech-icon" style="--icon:url(images/tech/git.svg)"></span><span class="tech-name">Git</span></li>
+        <li class="tech" style="--c:var(--text)"><span class="tech-icon" style="--icon:url(images/tech/github.svg)"></span><span class="tech-name">GitHub</span></li>
+        <li class="tech" style="--c:#D97757"><span class="tech-icon" style="--icon:url(images/tech/claude.svg)"></span><span class="tech-name">Claude</span></li>
+        <li class="tech" style="--c:#2D8FBF"><span class="tech-icon" style="--icon:url(images/tech/wordpress.svg)"></span><span class="tech-name">WordPress</span></li>
+      </ul>
+      <p class="tech-more" data-i18n="skills.more">Também trabalho com AWS, OpenAI API, REST APIs, Scriban, SQL e modelagem de dados, machine learning, prompt engineering, automação de processos, UX design, SEO, acessibilidade, design responsivo e gateways de pagamento.</p>
+    </div>
+  </section>
+
+  <!-- ░░ FORMAÇÃO ░░ -->
+  <section id="education" class="section">
+    <div class="container">
+      <div class="section-head section-head--edu">
+        <h2 class="h2" data-i18n="edu.title" data-strip>Formação</h2>
+        <!-- switch no modelo do botão "History of Delta": pílula que desliza entre as abas
+             e círculo com seta que faz a troca real/ghost a cada clique -->
+        <div class="seg" role="tablist" aria-label="Formação ou experiências" data-i18n-aria="edu.switch.aria" data-active="edu">
+          <span class="seg-bg" aria-hidden="true"></span>
+          <button class="seg-opt is-active" type="button" role="tab" id="tab-edu" aria-selected="true" aria-controls="pane-edu" data-tab="edu" data-i18n="edu.switch.edu">Formação</button>
+          <button class="seg-opt" type="button" role="tab" id="tab-xp" aria-selected="false" aria-controls="pane-xp" tabindex="-1" data-tab="xp" data-i18n="edu.switch.xp">Experiências</button>
+          <span class="seg-knob" aria-hidden="true">
+            <span class="seg-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <span class="seg-icon seg-icon--ghost"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="panes">
+        <div class="pane is-active" id="pane-edu" role="tabpanel" aria-labelledby="tab-edu">
+          <div class="pane-inner">
+            <div class="edu">
+              <div class="edu-degree">
+                <h3 class="edu-title" data-i18n="edu.degree">Engenharia de Software</h3>
+                <p class="edu-school" data-i18n="edu.institution">Universidade Católica do Salvador, 2022 a 2026</p>
+                <p class="edu-desc" data-i18n="edu.desc">Desenvolvimento de sistemas, estruturas de dados, arquitetura de software, banco de dados e engenharia de requisitos.</p>
+              </div>
+              <ul class="certs">
+                <li>
+                  <div><strong data-i18n="edu.c1.title">Formação Front-end</strong><span data-i18n="edu.c1.detail">Alura, HTML, CSS, JavaScript e React</span></div>
+                  <time>2025</time>
+                </li>
+                <li>
+                  <div><strong data-i18n="edu.c2.title">Banco de Dados</strong><span data-i18n="edu.c2.detail">Alura, SQL e modelagem de dados</span></div>
+                  <time>2025</time>
+                </li>
+                <li>
+                  <div><strong data-i18n="edu.c3.title">AWS Academy Cloud Foundations</strong><span data-i18n="edu.c3.detail">Amazon Web Services</span></div>
+                  <time>2022</time>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="certs-grid">
-          <div class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-certificate accent"></i></div>
-            <div class="cert-info">
-              <h4 data-i18n="edu.c1.title">Formação Front-End</h4>
-              <p class="cert-provider">Alura</p>
-              <p class="cert-detail" data-i18n="edu.c1.detail">HTML, CSS, JavaScript e React</p>
-              <span class="cert-year mono">2025</span>
-            </div>
-          </div>
-
-          <div class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-certificate accent"></i></div>
-            <div class="cert-info">
-              <h4 data-i18n="edu.c2.title">Banco de Dados</h4>
-              <p class="cert-provider">Alura</p>
-              <p class="cert-detail" data-i18n="edu.c2.detail">SQL e Modelagem de Dados</p>
-              <span class="cert-year mono">2025</span>
-            </div>
-          </div>
-
-          <div class="cert-card">
-            <div class="cert-icon"><i class="fa-brands fa-aws accent"></i></div>
-            <div class="cert-info">
-              <h4 data-i18n="edu.c3.title">AWS Academy Cloud Foundation</h4>
-              <p class="cert-provider">Amazon Web Services</p>
-              <p class="cert-detail" data-i18n="edu.c3.detail">Cloud Computing & DevOps Fundamentals</p>
-              <span class="cert-year mono">2022</span>
-            </div>
+        <div class="pane" id="pane-xp" role="tabpanel" aria-labelledby="tab-xp" hidden>
+          <div class="pane-inner">
+            <ol class="timeline">
+              <li class="tl-item is-current" style="--i:0">
+                <span class="tl-period" data-i18n="xp.om2.period">jan 2025 — hoje</span>
+                <span class="tl-node"><span class="tl-link"></span></span>
+                <div class="tl-body">
+                  <h3 class="tl-role" data-i18n="xp.om2.role">Forward Software Engineer · Desenvolvedor Pleno</h3>
+                  <p class="tl-org">Odonto Master <span class="tl-tag" data-i18n="xp.promoted">Promoção</span></p>
+                  <p class="tl-desc" data-i18n="xp.om2.desc">Responsável pela loja em produção e por automações com IA para a operação: integrações com a Wake Commerce, rotinas de catálogo e campanhas, e sistemas internos para o time comercial.</p>
+                </div>
+              </li>
+              <li class="tl-item tl-item--same-org" style="--i:1">
+                <span class="tl-period" data-i18n="xp.om1.period">set 2024 — jan 2025</span>
+                <span class="tl-node"></span>
+                <div class="tl-body">
+                  <h3 class="tl-role" data-i18n="xp.om1.role">Desenvolvedor Júnior</h3>
+                  <p class="tl-org">Odonto Master</p>
+                  <p class="tl-desc" data-i18n="xp.om1.desc">Front-end do e-commerce: catálogo dinâmico, carrinho e checkout integrados via GraphQL, com foco em conversão e desempenho.</p>
+                </div>
+              </li>
+              <li class="tl-item" style="--i:2">
+                <span class="tl-period" data-i18n="xp.horus.period">2023 — 2025</span>
+                <span class="tl-node"></span>
+                <div class="tl-body">
+                  <h3 class="tl-role" data-i18n="xp.horus.role">Desenvolvedor Full Stack</h3>
+                  <p class="tl-org">Horus</p>
+                  <p class="tl-desc" data-i18n="xp.horus.desc">Integração e automação do cadastro de processos judiciais na startup: ingestão automatizada no back-end e interfaces de operação no front-end.</p>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ░░ CONTACT ░░ -->
-  <section id="contact">
-    <div class="section-inner">
-      <div class="section-label mono" data-i18n-html="contact.label"><span class="accent">06.</span> contato</div>
-      <h2 class="section-title" data-i18n="contact.title">Vamos conversar?</h2>
-      <p class="contact-sub" data-i18n="contact.sub">
-        Aberto a oportunidades, freelances e colaborações.
-        Entre em contato, vamos desenvolver!
-      </p>
-      <div class="contact-grid">
-        <a href="mailto:adrianoabreudealmeida@gmail.com" class="contact-card">
-          <i class="fa-solid fa-envelope"></i>
-          <div>
-            <span class="contact-label" data-i18n="contact.email">E-mail</span>
-            <span class="contact-value">adrianoabreudealmeida@gmail.com</span>
+  <!-- ░░ PERGUNTAS FREQUENTES ░░ -->
+  <!-- acordeão no modelo do Motion FAQs Accordion (Unlumen UI): um item aberto por vez,
+       fechado em escala .985, altura e ícone em mola (curvas em style.css) -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="faq">
+        <div class="faq-head">
+          <h2 class="h2" data-i18n="faq.title" data-strip>Perguntas frequentes</h2>
+          <p class="section-sub" data-i18n="faq.sub">O que costumam me perguntar antes de começar um projeto.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 class="faq-h">
+              <button class="faq-q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
+                <span class="faq-q-text" data-i18n="faq.q1">Que tipo de trabalho você faz?</span>
+                <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M1 7h12"/><path class="faq-icon-v" d="M7 1v12"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1" inert>
+              <div class="faq-a-inner"><p data-i18n="faq.a1">Sistemas web sob medida, automações com IA e landing pages para negócios. Do front-end responsivo ao back-end orientado a dados, sempre partindo de um gargalo real da operação.</p></div>
+            </div>
           </div>
-        </a>
-        <a href="https://linkedin.com/in/adrianoabreuti" target="_blank" rel="noopener" class="contact-card">
-          <i class="fa-brands fa-linkedin-in"></i>
-          <div>
-            <span class="contact-label" data-i18n="contact.linkedin">LinkedIn</span>
-            <span class="contact-value">linkedin.com/in/adrianoabreuti</span>
+          <div class="faq-item">
+            <h3 class="faq-h">
+              <button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+                <span class="faq-q-text" data-i18n="faq.q2">Onde a IA entra de verdade?</span>
+                <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M1 7h12"/><path class="faq-icon-v" d="M7 1v12"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" inert>
+              <div class="faq-a-inner"><p data-i18n="faq.a2">Nas rotinas repetitivas que consomem horas da equipe: classificar, extrair e organizar informações automaticamente. As decisões continuam com pessoas; a IA tira o trabalho braçal do caminho.</p></div>
+            </div>
           </div>
-        </a>
-        <a href="tel:+5571985566643" class="contact-card">
-          <i class="fa-solid fa-phone"></i>
-          <div>
-            <span class="contact-label" data-i18n="contact.phone">Telefone / WhatsApp</span>
-            <span class="contact-value">(71) 9 8556-6643</span>
+          <div class="faq-item">
+            <h3 class="faq-h">
+              <button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+                <span class="faq-q-text" data-i18n="faq.q3">Preciso chegar com o projeto definido?</span>
+                <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M1 7h12"/><path class="faq-icon-v" d="M7 1v12"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" inert>
+              <div class="faq-a-inner"><p data-i18n="faq.a3">Não. Começo pelo diagnóstico: entendo como sua operação funciona hoje e onde tempo e dinheiro estão escapando. O escopo sai daí, e você aprova o caminho antes de qualquer investimento.</p></div>
+            </div>
           </div>
-        </a>
-        <a href="https://github.com/ZadriW" target="_blank" rel="noopener" class="contact-card">
-          <i class="fa-brands fa-github"></i>
-          <div>
-            <span class="contact-label" data-i18n="contact.github">GitHub</span>
-            <span class="contact-value">github.com/adrianoabreuti</span>
+          <div class="faq-item">
+            <h3 class="faq-h">
+              <button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+                <span class="faq-q-text" data-i18n="faq.q4">Quanto custa e quanto tempo leva?</span>
+                <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M1 7h12"/><path class="faq-icon-v" d="M7 1v12"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" inert>
+              <div class="faq-a-inner"><p data-i18n="faq.a4">Depende do tamanho do problema, por isso prazo e valor saem do diagnóstico, não de uma tabela. Você conhece os dois antes de aprovar qualquer investimento.</p></div>
+            </div>
           </div>
-        </a>
-      </div>
-
-      <!-- ░ FORMULÁRIO DE CONTATO ░ -->
-      <div class="contact-form-wrap">
-        <div class="contact-form-header">
-          <i class="fa-solid fa-paper-plane accent"></i>
-          <div>
-            <h3 class="contact-form-title" data-i18n="contact.form.title">Envie uma mensagem</h3>
-            <p class="contact-form-subtitle mono" data-i18n-html="contact.form.sub">
-              <span class="accent">$</span> Descreva seu projeto e entrarei em contato.
-            </p>
+          <div class="faq-item">
+            <h3 class="faq-h">
+              <button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+                <span class="faq-q-text" data-i18n="faq.q5">O que acontece depois da entrega?</span>
+                <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M1 7h12"/><path class="faq-icon-v" d="M7 1v12"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5" inert>
+              <div class="faq-a-inner"><p data-i18n="faq.a5">Acompanho o uso, ajusto o que for preciso e deixo sua equipe segura com a ferramenta. A entrega só termina quando o ganho aparece no dia a dia.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-h">
+              <button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+                <span class="faq-q-text" data-i18n="faq.q6">Você atende fora de Salvador?</span>
+                <span class="faq-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M1 7h12"/><path class="faq-icon-v" d="M7 1v12"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6" inert>
+              <div class="faq-a-inner"><p data-i18n="faq.a6">Sim. Trabalho de forma remota com clientes de todo o Brasil e respondo mensagens em até um dia útil.</p></div>
+            </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <form
-          id="contact-form"
-          action="https://send.pageclip.co/GwOUBlEdIkC7udlPveDEpZPY879uX9Fx/formulario-email"
-          method="post"
-          novalidate
-        >
-          <!-- Honeypot anti-bot (oculto para humanos) -->
-          <div class="cform-honeypot" aria-hidden="true">
-            <label for="cf-website">Website</label>
-            <input
-              type="text"
-              id="cf-website"
-              name="website"
-              tabindex="-1"
-              autocomplete="off"
-            />
-          </div>
+  <!-- ░░ PAINEL DE CONTATO (menu lateral no modelo da PDA): abre pelo Contato da nav ░░ -->
+  <dialog class="cdrawer" id="contact-drawer" aria-labelledby="cdrawer-title">
+    <div class="cdrawer-panel" tabindex="-1" autofocus>
+      <div class="cdrawer-scroll">
+        <div class="cdrawer-head">
+          <h2 class="cdrawer-title" id="cdrawer-title" data-i18n-html="contact.title">Vamos<br />conversar?</h2>
+          <button type="button" class="cdrawer-close" data-drawer-close aria-label="Fechar" data-i18n-aria="drawer.close">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>
+          </button>
+        </div>
+        <p class="cdrawer-sub" data-i18n="contact.sub">Aberto a oportunidades, freelances e colaborações. Descreva seu projeto e eu respondo em até um dia útil.</p>
 
-          <div class="cform-row">
+        <div class="cdrawer-body">
+          <dl class="cdrawer-list">
+            <div class="cdrawer-group">
+              <dt data-i18n="drawer.channels">Canais</dt>
+              <dd>
+                <ul class="cdrawer-rows">
+                  <li><span data-i18n="contact.email">E-mail</span><a data-mention="plain" href="mailto:adrianoabreudealmeida@gmail.com"><i class="cdrawer-icon" style="--icon:url(images/tech/gmail.svg);--c:#EA4335"></i>adrianoabreudealmeida@gmail.com<i class="cdrawer-arrow"></i></a></li>
+                  <li><span data-i18n="contact.phone">WhatsApp</span><a data-mention="plain" href="https://wa.me/+5571985566643?text=Ol%C3%A1,%20gostaria%20de%20tirar%20meu%20projeto%20do%20papel!" target="_blank" rel="noopener"><i class="cdrawer-icon" style="--icon:url(images/tech/whatsapp.svg);--c:#1DA851"></i>(71) 9 8556-6643<i class="cdrawer-arrow"></i></a></li>
+                  <li><span data-i18n="contact.linkedin">LinkedIn</span><a data-mention="plain" href="https://linkedin.com/in/adrianoabreuti" target="_blank" rel="noopener"><i class="cdrawer-icon" style="--icon:url(images/tech/linkedin.svg);--c:#0A66C2"></i>linkedin.com/in/adrianoabreuti<i class="cdrawer-arrow"></i></a></li>
+                  <li><span data-i18n="contact.github">GitHub</span><a data-mention="plain" href="https://github.com/ZadriW" target="_blank" rel="noopener"><i class="cdrawer-icon" style="--icon:url(images/tech/github.svg);--c:#181717"></i>github.com/ZadriW<i class="cdrawer-arrow"></i></a></li>
+                </ul>
+              </dd>
+            </div>
+            <div class="cdrawer-group">
+              <dt data-i18n="drawer.where">Onde</dt>
+              <dd>
+                <ul class="cdrawer-rows">
+                  <li><span data-i18n="about.fact1.title">Salvador, Bahia</span><span data-i18n="about.fact1.desc">Atendo clientes de todo o Brasil, remoto</span></li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="cdrawer-form">
+          <p class="cdrawer-label" data-i18n="drawer.form">Formulário</p>
+          <form
+            id="contact-form"
+            action="https://send.pageclip.co/GwOUBlEdIkC7udlPveDEpZPY879uX9Fx/formulario-email"
+            method="post"
+            novalidate
+          >
+            <!-- Honeypot anti-bot (oculto para humanos) -->
+            <div class="cform-honeypot" aria-hidden="true">
+              <label for="cf-website">Website</label>
+              <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="cform-row">
+              <div class="cform-field">
+                <label for="cf-name" class="cform-label" data-i18n="contact.form.name">Nome</label>
+                <input type="text" id="cf-name" name="name" class="cform-input" data-i18n-placeholder="contact.form.namePh" placeholder="Seu nome" autocomplete="name" maxlength="100" required />
+              </div>
+              <div class="cform-field">
+                <label for="cf-email" class="cform-label" data-i18n="contact.form.email">E-mail</label>
+                <input type="email" id="cf-email" name="email" class="cform-input" data-i18n-placeholder="contact.form.emailPh" placeholder="seu@email.com" autocomplete="email" maxlength="254" required />
+              </div>
+            </div>
+
             <div class="cform-field">
-              <label for="cf-name" class="cform-label">
-                <span class="accent mono" data-i18n="contact.form.name">nome</span> <span class="cform-req">*</span>
-              </label>
-              <input
-                type="text"
-                id="cf-name"
-                name="name"
-                class="cform-input"
-                data-i18n-placeholder="contact.form.namePh"
-                placeholder="Seu nome"
-                autocomplete="name"
-                maxlength="100"
-                required
-              />
+              <label for="cf-subject" class="cform-label" data-i18n="contact.form.subject">Assunto</label>
+              <input type="text" id="cf-subject" name="subject" class="cform-input" data-i18n-placeholder="contact.form.subjectPh" placeholder="Ex.: quero desenvolver um sistema de vendas" maxlength="200" required />
             </div>
+
             <div class="cform-field">
-              <label for="cf-email" class="cform-label">
-                <span class="accent mono" data-i18n="contact.form.email">email</span> <span class="cform-req">*</span>
-              </label>
-              <input
-                type="email"
-                id="cf-email"
-                name="email"
-                class="cform-input"
-                data-i18n-placeholder="contact.form.emailPh"
-                placeholder="seu@email.com"
-                autocomplete="email"
-                maxlength="254"
-                required
-              />
+              <label for="cf-message" class="cform-label" data-i18n="contact.form.message">Mensagem</label>
+              <textarea id="cf-message" name="message" class="cform-textarea" data-i18n-placeholder="contact.form.messagePh" placeholder="Descreva seu projeto, ideia ou dúvida" rows="5" maxlength="5000" required></textarea>
             </div>
+
+            <div class="cform-captcha-wrap">
+              <!-- Widget dentro do form: Turnstile injeta cf-turnstile-response aqui.
+                   O campo é removido do payload no intercept do XHR.send (script.js)
+                   e substituído pelo campo legível "verificacao". -->
+              <div class="cform-captcha" id="turnstile-widget" role="group" aria-labelledby="captcha-desc"></div>
+              <p class="cform-captcha-error" id="cform-captcha-error" role="alert" hidden data-i18n="contact.error.captcha">
+                Complete a verificação de segurança antes de enviar.
+              </p>
+              <input type="hidden" name="verificacao" id="cf-captcha-status" value="Reprovado" />
+            </div>
+
+            <div class="cform-footer">
+              <p class="cform-note" id="captcha-desc" data-i18n="contact.captcha.hint">Verificação de segurança antes do envio</p>
+              <button type="submit" class="btn btn-primary cform-btn pageclip-form__submit">
+                <span data-i18n="contact.form.submit">Enviar mensagem</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Estado de sucesso -->
+          <div class="cform-success" id="cform-success" aria-live="polite">
+            <h4 data-i18n="contact.success.title">Mensagem enviada</h4>
+            <p data-i18n="contact.success.desc">Obrigado pelo contato. Respondo em até um dia útil.</p>
           </div>
 
-          <div class="cform-field">
-            <label for="cf-subject" class="cform-label">
-              <span class="accent mono" data-i18n="contact.form.subject">assunto</span> <span class="cform-req">*</span>
-            </label>
-            <input
-              type="text"
-              id="cf-subject"
-              name="subject"
-              class="cform-input"
-              data-i18n-placeholder="contact.form.subjectPh"
-              placeholder="Ex: Quero desenvolver um sistema de vendas"
-              maxlength="200"
-              required
-            />
+          <!-- Estado de erro -->
+          <div class="cform-error" id="cform-error" aria-live="assertive">
+            <p id="cform-error-msg" data-i18n-html="contact.error.default">Algo deu errado. Tente novamente ou envie direto para <a href="mailto:adrianoabreudealmeida@gmail.com">adrianoabreudealmeida@gmail.com</a>.</p>
           </div>
-
-          <div class="cform-field">
-            <label for="cf-message" class="cform-label">
-              <span class="accent mono" data-i18n="contact.form.message">mensagem</span> <span class="cform-req">*</span>
-            </label>
-            <textarea
-              id="cf-message"
-              name="message"
-              class="cform-textarea"
-              data-i18n-placeholder="contact.form.messagePh"
-              placeholder="Descreva seu projeto, ideia ou dúvida..."
-              rows="5"
-              maxlength="5000"
-              required
-            ></textarea>
-          </div>
-
-          <div class="cform-captcha-wrap">
-            <p class="cform-captcha-label mono" data-i18n="contact.captcha.label">verificação</p>
-            <!-- Widget dentro do form: Turnstile injeta cf-turnstile-response aqui.
-                 O campo é removido do DOM em onSubmit (antes da serialização do Pageclip)
-                 e substituído pelo campo legível "verificacao". -->
-            <div class="cform-captcha" id="turnstile-widget" role="group" aria-labelledby="captcha-desc"></div>
-            <p class="cform-captcha-hint" id="captcha-desc" data-i18n="contact.captcha.hint">
-              Confirme que você é humano para enviar a mensagem.
-            </p>
-            <p class="cform-captcha-error" id="cform-captcha-error" role="alert" hidden data-i18n="contact.error.captcha">
-              Complete a verificação de segurança antes de enviar.
-            </p>
-            <input type="hidden" name="verificacao" id="cf-captcha-status" value="Reprovado" />
-          </div>
-
-          <div class="cform-footer">
-            <p class="cform-note mono" data-i18n-html="contact.form.required">
-              <span class="accent">*</span> campos obrigatórios
-            </p>
-            <button type="submit" class="btn btn-primary cform-btn pageclip-form__submit">
-              <span data-i18n="contact.form.submit">Enviar mensagem</span>
-            </button>
-          </div>
-        </form>
-
-        <!-- Estado de sucesso -->
-        <div class="cform-success" id="cform-success" aria-live="polite">
-          <i class="fa-solid fa-circle-check"></i>
-          <h4 data-i18n="contact.success.title">Mensagem enviada!</h4>
-          <p data-i18n="contact.success.desc">Obrigado pelo contato. Responderei em breve.</p>
-        </div>
-
-        <!-- Estado de erro -->
-        <div class="cform-error" id="cform-error" aria-live="assertive">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <p id="cform-error-msg" data-i18n-html="contact.error.default">Algo deu errado. Tente novamente ou envie direto para <a href="mailto:adrianoabreudealmeida@gmail.com">adrianoabreudealmeida@gmail.com</a>.</p>
         </div>
       </div>
-
     </div>
-  </section>
+  </dialog>
 
   <!-- ░░ FOOTER ░░ -->
   <footer>
-    <div class="footer-inner">
-      <p class="mono footer-code">
-        <span class="accent">&lt;</span>coded by Adriano Abreu de Almeida<span class="accent"> /&gt;</span>
-      </p>
-      <p class="footer-copy" data-i18n="footer.copy">© 2026 Adriano Abreu de Almeida. Todos os direitos reservados.</p>
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 Adriano Abreu de Almeida</p>
+      <ul class="footer-links">
+        <li><a href="https://linkedin.com/in/adrianoabreuti" target="_blank" rel="noopener" data-mention="plain">LinkedIn</a></li>
+        <li><a href="https://github.com/ZadriW" target="_blank" rel="noopener" data-mention="plain">GitHub</a></li>
+        <li><a href="https://wa.me/+5571985566643?text=Ol%C3%A1,%20gostaria%20de%20tirar%20meu%20projeto%20do%20papel!" target="_blank" rel="noopener" data-i18n-wa>WhatsApp</a></li>
+      </ul>
     </div>
   </footer>
 
