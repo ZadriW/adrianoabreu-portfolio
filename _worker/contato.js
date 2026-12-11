@@ -50,7 +50,7 @@ export default {
     // Repasse ao Pageclip (chave fica só aqui)
     const envio = await fetch(env.PAGECLIP_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
       body: JSON.stringify({
         name: String(dados.name).trim(),
         email: String(dados.email).trim(),
