@@ -8,6 +8,12 @@ routes = [
   { pattern = "adrianoabreu.dev/api/contato", zone_name = "adrianoabreu.dev" }
 ]
 
+# Saída por e-mail (recomendada)
+[[send_email]]
+name = "EMAIL"
+
 # Segredos (não ficam aqui):
 #   npx wrangler secret put TURNSTILE_SECRET
-#   npx wrangler secret put PAGECLIP_URL
+#   npx wrangler secret put EMAIL_TO
+#   npx wrangler secret put EMAIL_FROM
+# Ou, para a saída pelo Pageclip, só: npx wrangler secret put PAGECLIP_URL

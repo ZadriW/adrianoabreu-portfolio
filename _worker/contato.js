@@ -3,9 +3,16 @@
  * Rota: adrianoabreu.dev/api/contato
  * A pasta _worker não é publicada pelo GitHub Pages (o Jekyll ignora pastas com _).
  *
- * Segredos (Workers > contato > Settings > Variables and Secrets):
- *   TURNSTILE_SECRET  chave secreta do widget Turnstile
- *   PAGECLIP_URL      URL de envio de um site NOVO no Pageclip (nunca publicada no HTML)
+ * Segredos e variáveis (Workers > contato > Settings > Variables and Secrets):
+ *   TURNSTILE_SECRET  chave secreta do widget Turnstile (obrigatória)
+ *
+ * Saída A, recomendada: e-mail pela Cloudflare (Email Service)
+ *   binding de e-mail chamado EMAIL
+ *   EMAIL_TO          seu e-mail, verificado como destino na Cloudflare
+ *   EMAIL_FROM        remetente no seu domínio, por exemplo contato@adrianoabreu.dev
+ *
+ * Saída B: Pageclip (usada só se não houver binding EMAIL)
+ *   PAGECLIP_URL      URL de envio de um form do Pageclip que não esteja no HTML
  */
 const ORIGIN = 'https://adrianoabreu.dev';
 const LIMITES = { name: 100, email: 254, subject: 200, message: 5000 };
@@ -47,30 +54,52 @@ export default {
       return json({ ok: false, erro: 'captcha' }, 403);
     }
 
-    // Repasse ao Pageclip (chave fica só aqui)
-    const envio = await fetch(env.PAGECLIP_URL, {
-      method: 'POST',
-      headers: {
-        // Mesmos cabeçalhos que o pageclip.js usa ao enviar um formulário
-        'Content-Type': 'application/json',
-        'X-REQMETHOD': 'form-v1',
-        'X-REQTRANSPORT': 'xhr',
-        Origin: ORIGIN,
-        Referer: ORIGIN + '/',
-      },
-      redirect: 'manual',
-      body: JSON.stringify({
-        name: String(dados.name).trim(),
-        email: String(dados.email).trim(),
-        subject: String(dados.subject).trim(),
-        message: String(dados.message).trim(),
-        verificacao: 'Turnstile conferido no servidor',
-      }),
-    });
-    if (envio.status !== 200) return json({ ok: false, erro: 'envio' }, 502);
+    const msg = {
+      name: String(dados.name).trim(),
+      email: String(dados.email).trim(),
+      subject: String(dados.subject).trim(),
+      message: String(dados.message).trim(),
+    };
+
+    const enviado = env.EMAIL ? await enviarEmail(env, msg) : await enviarPageclip(env, msg);
+    if (!enviado) return json({ ok: false, erro: 'envio' }, 502);
     return json({ ok: true });
   },
 };
+
+async function enviarEmail(env, msg) {
+  try {
+    await env.EMAIL.send({
+      from: { email: env.EMAIL_FROM, name: 'Portfólio adrianoabreu.dev' },
+      to: env.EMAIL_TO,
+      replyTo: { email: msg.email, name: msg.name },
+      subject: 'Contato pelo portfólio: ' + msg.subject,
+      text: 'Nome: ' + msg.name + '\nE-mail: ' + msg.email + '\nAssunto: ' + msg.subject +
+            '\n\n' + msg.message + '\n\n(Turnstile conferido no servidor)',
+    });
+    return true;
+  } catch (e) {
+    console.error('envio de e-mail falhou', e);
+    return false;
+  }
+}
+
+async function enviarPageclip(env, msg) {
+  // Mesmos cabeçalhos que o pageclip.js usa ao enviar um formulário
+  const r = await fetch(env.PAGECLIP_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-REQMETHOD': 'form-v1',
+      'X-REQTRANSPORT': 'xhr',
+      Origin: ORIGIN,
+      Referer: ORIGIN + '/',
+    },
+    redirect: 'manual',
+    body: JSON.stringify({ ...msg, verificacao: 'Turnstile conferido no servidor' }),
+  });
+  return r.status === 200;
+}
 
 function cors() {
   return {
