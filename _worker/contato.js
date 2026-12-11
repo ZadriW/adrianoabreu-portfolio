@@ -50,7 +50,15 @@ export default {
     // Repasse ao Pageclip (chave fica só aqui)
     const envio = await fetch(env.PAGECLIP_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
+      headers: {
+        // Mesmos cabeçalhos que o pageclip.js usa ao enviar um formulário
+        'Content-Type': 'application/json',
+        'X-REQMETHOD': 'form-v1',
+        'X-REQTRANSPORT': 'xhr',
+        Origin: ORIGIN,
+        Referer: ORIGIN + '/',
+      },
+      redirect: 'manual',
       body: JSON.stringify({
         name: String(dados.name).trim(),
         email: String(dados.email).trim(),
@@ -59,7 +67,7 @@ export default {
         verificacao: 'Turnstile conferido no servidor',
       }),
     });
-    if (!envio.ok) return json({ ok: false, erro: 'envio' }, 502);
+    if (envio.status !== 200) return json({ ok: false, erro: 'envio' }, 502);
     return json({ ok: true });
   },
 };
