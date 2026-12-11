@@ -9,8 +9,8 @@ const I18N = {
 
   strings: {
     'pt-BR': {
-      'meta.title': 'Adriano Abreu | Desenvolvedor Full Stack e Forward Deployed Engineer',
-      'meta.description': 'Portfólio profissional de Adriano Abreu de Almeida — Desenvolvedor Full Stack e Forward Deployed Engineer com foco em web, UX e automação com IA.',
+      'meta.title': 'Adriano Abreu | Forward Deployed Engineer',
+      'meta.description': 'Portfólio profissional de Adriano Abreu de Almeida — Forward Deployed Engineer com foco em web, UX e automação com IA.',
       'aria.dock': 'Seções do site',
       'aria.langGroup': 'Selecionar idioma',
       'aria.lang.pt': 'Português (Brasil)',
@@ -23,7 +23,7 @@ const I18N = {
       'nav.education': 'Formação',
       'nav.faq': 'FAQ',
       'nav.contact': 'Contato',
-      'hero.kicker': 'Desenvolvedor full stack e forward deployed engineer em Salvador, Bahia',
+      'hero.kicker': 'Forward Deployed Engineer em Salvador, Bahia',
       'hero.lead': 'Construo sistemas web e automações com IA para negócios que precisam de resultado: do front-end responsivo ao back-end orientado a dados.',
       'hero.btn.projects': 'Ver projetos',
       'about.title': 'Quem sou eu',
@@ -159,8 +159,8 @@ const I18N = {
     },
 
     en: {
-      'meta.title': 'Adriano Abreu | Full Stack Developer and Forward Deployed Engineer',
-      'meta.description': 'Professional portfolio of Adriano Abreu de Almeida — Full Stack Developer and Forward Deployed Engineer focused on web, UX, and AI-powered automation.',
+      'meta.title': 'Adriano Abreu | Forward Deployed Engineer',
+      'meta.description': 'Professional portfolio of Adriano Abreu de Almeida — Forward Deployed Engineer focused on web, UX, and AI-powered automation.',
       'aria.dock': 'Site sections',
       'aria.langGroup': 'Select language',
       'aria.lang.pt': 'Portuguese (Brazil)',
@@ -173,7 +173,7 @@ const I18N = {
       'nav.education': 'Education',
       'nav.faq': 'FAQ',
       'nav.contact': 'Contact',
-      'hero.kicker': 'Full stack developer and forward deployed engineer in Salvador, Bahia',
+      'hero.kicker': 'Forward Deployed Engineer in Salvador, Bahia',
       'hero.lead': 'I build web systems and AI automations for businesses that need results: from responsive front-end to data-driven back-end.',
       'hero.btn.projects': 'View projects',
       'about.title': 'Who I am',
@@ -309,8 +309,8 @@ const I18N = {
     },
 
     es: {
-      'meta.title': 'Adriano Abreu | Desarrollador Full Stack y Forward Deployed Engineer',
-      'meta.description': 'Portafolio profesional de Adriano Abreu de Almeida — Desarrollador Full Stack y Forward Deployed Engineer enfocado en web, UX y automatización con IA.',
+      'meta.title': 'Adriano Abreu | Forward Deployed Engineer',
+      'meta.description': 'Portafolio profesional de Adriano Abreu de Almeida — Forward Deployed Engineer enfocado en web, UX y automatización con IA.',
       'aria.dock': 'Secciones del sitio',
       'aria.langGroup': 'Seleccionar idioma',
       'aria.lang.pt': 'Portugués (Brasil)',
@@ -323,7 +323,7 @@ const I18N = {
       'nav.education': 'Formación',
       'nav.faq': 'FAQ',
       'nav.contact': 'Contacto',
-      'hero.kicker': 'Desarrollador full stack y forward deployed engineer en Salvador, Bahía',
+      'hero.kicker': 'Forward Deployed Engineer en Salvador, Bahía',
       'hero.lead': 'Construyo sistemas web y automatizaciones con IA para negocios que necesitan resultados: del front-end responsivo al back-end orientado a datos.',
       'hero.btn.projects': 'Ver proyectos',
       'about.title': 'Quién soy',
