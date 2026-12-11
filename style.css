@@ -1411,11 +1411,7 @@ html.cdrawer-open { overflow: hidden; }
 }
 .cform-note { font-size: 13px; line-height: 1.4; color: var(--sand-muted); }
 .cform-btn { position: relative; }
-.cform-btn.pageclip-form__submit::after {
-  border-color: rgba(10, 15, 20, .15);
-  border-left-color: rgba(10, 15, 20, .8);
-}
-.pageclip-form__success { display: none !important; }
+.cform-btn.is-sending { opacity: .6; cursor: progress; }
 
 .cform-success,
 .cform-error {

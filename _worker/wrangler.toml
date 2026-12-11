@@ -1,0 +1,13 @@
+# Opcional: para publicar pelo terminal com `npx wrangler deploy` dentro desta pasta.
+# Pelo painel da Cloudflare não precisa deste arquivo.
+name = "contato"
+main = "contato.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "adrianoabreu.dev/api/contato", zone_name = "adrianoabreu.dev" }
+]
+
+# Segredos (não ficam aqui):
+#   npx wrangler secret put TURNSTILE_SECRET
+#   npx wrangler secret put PAGECLIP_URL

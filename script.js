@@ -428,33 +428,14 @@ function updateActiveSection() {
   });
 })();
 
-/* ── XHR intercept: remove cf-turnstile-response do payload do Pageclip ──
-   O Pageclip serializa o form com formToJSON() ANTES de chamar onSubmit(),
-   portanto manipulações no onSubmit chegam tarde demais. A única camada
-   confiável é interceptar o XHR.send() antes de o corpo sair pela rede. */
+/* ── CONTACT FORM (Worker da Cloudflare + Turnstile + honeypot) ──
+   O formulário envia para /api/contato, um Worker da Cloudflare no mesmo domínio.
+   O Worker confere o token do Turnstile com a Cloudflare e só então repassa a
+   mensagem ao Pageclip, cuja URL fica guardada apenas no Worker. */
 (function () {
   'use strict';
-  var _xhrSend = XMLHttpRequest.prototype.send;
-  XMLHttpRequest.prototype.send = function (body) {
-    if (typeof body === 'string' && body.indexOf('cf-turnstile-response') !== -1) {
-      try {
-        var obj = JSON.parse(body);
-        delete obj['cf-turnstile-response'];
-        body = JSON.stringify(obj);
-      } catch (_) {
-        /* fallback para body url-encoded */
-        body = body.split('&')
-          .filter(function (p) { return p.indexOf('cf-turnstile-response') !== 0; })
-          .join('&');
-      }
-    }
-    return _xhrSend.call(this, body);
-  };
-})();
 
-/* ── CONTACT FORM (Pageclip + Turnstile + honeypot) ──────── */
-(function () {
-  'use strict';
+  const ENDPOINT = '/api/contato';
 
   const form          = document.getElementById('contact-form');
   const success       = document.getElementById('cform-success');
@@ -463,20 +444,17 @@ function updateActiveSection() {
   const honeypot      = document.getElementById('cf-website');
   const captchaEl     = document.getElementById('turnstile-widget');
   const captchaErr    = document.getElementById('cform-captcha-error');
-  const captchaStatus = document.getElementById('cf-captcha-status');
+  const submitBtn     = form ? form.querySelector('button[type="submit"]') : null;
 
-  if (!form || typeof Pageclip === 'undefined') return;
+  if (!form) return;
 
   const fields = form.querySelectorAll('[required]');
   let widgetId     = null;   // ID retornado por turnstile.render()
   let captchaDone  = false;  // true somente após callback de sucesso do Turnstile
+  let sending      = false;
 
-  /* ── Utilidades de status ── */
+  /* ── Utilidades ── */
   function t(key) { return (typeof I18N !== 'undefined') ? I18N.t(key) : key; }
-
-  function setStatus(approved) {
-    if (captchaStatus) captchaStatus.value = approved ? t('contact.captcha.approved') : t('contact.captcha.rejected');
-  }
 
   function showCaptchaError() {
     if (!captchaErr) return;
@@ -495,9 +473,18 @@ function updateActiveSection() {
     hideCaptchaError();
   }
 
+  function setSending(on) {
+    sending = on;
+    if (!submitBtn) return;
+    submitBtn.disabled = on;
+    submitBtn.classList.toggle('is-sending', on);
+    submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+  }
+
   /* ── Estados do formulário ── */
   function showSuccess() {
     hideFeedback();
+    form.reset();
     form.style.display = 'none';
     success.classList.add('is-visible');
     doResetCaptcha();
@@ -514,7 +501,6 @@ function updateActiveSection() {
   /* ── Turnstile ── */
   function doResetCaptcha() {
     captchaDone = false;
-    setStatus(false);
     if (typeof turnstile !== 'undefined' && widgetId !== null) {
       try { turnstile.reset(widgetId); } catch (_) {}
     }
@@ -534,24 +520,18 @@ function updateActiveSection() {
     widgetId = turnstile.render(captchaEl, {
       sitekey:  siteKey,
       theme:    'light',   /* o painel de contato é areia (claro) */
-      language: (typeof I18N !== 'undefined' && I18N.currentLang === 'pt-BR') ? 'pt-BR' : ((typeof I18N !== 'undefined') ? I18N.currentLang : 'pt-BR'),
+      language: (typeof I18N !== 'undefined') ? I18N.currentLang : 'pt-BR',
+      action:   'contato',
       callback: function () {
         captchaDone = true;
-        setStatus(true);
         hideCaptchaError();
       },
-      'expired-callback': function () {
-        captchaDone = false;
-        setStatus(false);
-      },
-      'error-callback': function () {
-        captchaDone = false;
-        setStatus(false);
-      },
+      'expired-callback': function () { captchaDone = false; },
+      'error-callback':   function () { captchaDone = false; },
     });
   }
 
-  /* Aguarda o script do Turnstile carregar (tem defer no <head>) */
+  /* Aguarda o script do Turnstile carregar (tem defer) */
   function waitForTurnstile(attempts) {
     attempts = attempts || 0;
     if (typeof turnstile !== 'undefined') { initTurnstile(); return; }
@@ -575,7 +555,6 @@ function updateActiveSection() {
 
   /* ── Init ── */
   hideFeedback();
-  setStatus(false);
 
   /* O formulário fica no painel lateral, fechado ao carregar: o Turnstile só é renderizado
      quando o painel abre, porque dentro de um <dialog> fechado o widget não tem tamanho */
@@ -586,7 +565,7 @@ function updateActiveSection() {
 
   document.addEventListener('langchange', function () {
     hideCaptchaError();
-    setStatus(captchaDone);
+    captchaDone = false;
     /* Re-renderiza com o novo idioma (já, se o painel estiver aberto; senão, na próxima abertura) */
     if (widgetId !== null && typeof turnstile !== 'undefined') { try { turnstile.remove(widgetId); } catch (_) {} }
     widgetId = null;
@@ -594,10 +573,7 @@ function updateActiveSection() {
     if (visible()) waitForTurnstile();
   });
 
-  /* ── Validação antes do Pageclip ──
-     O Pageclip liga o carregamento do botão antes de chamar onSubmit e, se onSubmit devolve false,
-     nunca desliga: o botão ficava travado e desabilitado. Por isso a validação roda na captura,
-     no contêiner do formulário, e o envio inválido nem chega ao handler do Pageclip. */
+  /* ── Checagens no navegador (o Worker repete todas no servidor) ── */
   function canSend() {
     /* 1. Honeypot */
     if (honeypot && honeypot.value.trim() !== '') {
@@ -612,7 +588,6 @@ function updateActiveSection() {
 
     /* 3. Captcha */
     if (!captchaDone) {
-      setStatus(false);
       showCaptchaError();
       if (captchaEl) captchaEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return false;
@@ -620,40 +595,48 @@ function updateActiveSection() {
     return true;
   }
 
-  form.parentNode.addEventListener('submit', function (e) {
-    if (e.target !== form || canSend()) return;
+  function errorDetail(code) {
+    var origin = window.location.origin;
+    if (origin.startsWith('file://')) return t('contact.error.file');
+    if (origin.includes('127.0.0.1') || origin.includes('localhost')) return t('contact.error.localhost');
+    return t('contact.error.send');
+  }
+
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
-    e.stopPropagation();
-  }, true);
+    if (sending || !canSend()) return;
 
-  /* ── Pageclip ── */
-  Pageclip.form(form, {
-    onSubmit: function () {
-      /* Aprovado — o token cf-turnstile-response é removido pelo intercept
-         do XHR.send() definido acima; aqui só atualizamos o campo legível */
-      setStatus(true);
-      hideFeedback();
-      /* retorna undefined → Pageclip prossegue com o envio */
-    },
+    var data = new FormData(form);
+    var payload = {};
+    data.forEach(function (value, key) { payload[key] = String(value); });
 
-    onResponse: function (error) {
-      if (!error) { showSuccess(); return false; }
+    setSending(true);
+    hideFeedback();
 
-      var origin = window.location.origin;
-      var detail = t('contact.error.send');
-
-      if (origin.startsWith('file://')) {
-        detail = t('contact.error.file');
-      } else if (origin.includes('127.0.0.1') || origin.includes('localhost')) {
-        detail = t('contact.error.localhost');
-      } else if (String(error.message || '').includes('Error submitting data')) {
-        detail = t('contact.error.domain');
-      }
-
-      showError(detail + ' ' + t('contact.error.fallback') +
-        ' <a href="mailto:adrianoabreudealmeida@gmail.com">adrianoabreudealmeida@gmail.com</a>.');
-      return false;
-    },
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return { ok: false }; });
+      })
+      .then(function (json) {
+        setSending(false);
+        if (json && json.ok) { showSuccess(); return; }
+        if (json && json.erro === 'captcha') {
+          doResetCaptcha();
+          showCaptchaError();
+          return;
+        }
+        showError(errorDetail() + ' ' + t('contact.error.fallback') +
+          ' <a href="mailto:adrianoabreudealmeida@gmail.com">adrianoabreudealmeida@gmail.com</a>.');
+      })
+      .catch(function () {
+        setSending(false);
+        showError(errorDetail() + ' ' + t('contact.error.fallback') +
+          ' <a href="mailto:adrianoabreudealmeida@gmail.com">adrianoabreudealmeida@gmail.com</a>.');
+      });
   });
 })();
 

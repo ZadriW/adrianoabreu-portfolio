@@ -67,7 +67,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen" />
 </head>
 <body>
 
@@ -532,7 +531,7 @@
           <p class="cdrawer-label" data-i18n="drawer.form">Formulário</p>
           <form
             id="contact-form"
-            action="https://send.pageclip.co/GwOUBlEdIkC7udlPveDEpZPY879uX9Fx/formulario-email"
+            action="/api/contato"
             method="post"
             novalidate
           >
@@ -564,19 +563,17 @@
             </div>
 
             <div class="cform-captcha-wrap">
-              <!-- Widget dentro do form: Turnstile injeta cf-turnstile-response aqui.
-                   O campo é removido do payload no intercept do XHR.send (script.js)
-                   e substituído pelo campo legível "verificacao". -->
+              <!-- Widget dentro do form: o Turnstile injeta cf-turnstile-response aqui,
+                   e o Worker em /api/contato confere esse token antes de repassar a mensagem. -->
               <div class="cform-captcha" id="turnstile-widget" role="group" aria-labelledby="captcha-desc"></div>
               <p class="cform-captcha-error" id="cform-captcha-error" role="alert" hidden data-i18n="contact.error.captcha">
                 Complete a verificação de segurança antes de enviar.
               </p>
-              <input type="hidden" name="verificacao" id="cf-captcha-status" value="Reprovado" />
             </div>
 
             <div class="cform-footer">
               <p class="cform-note" id="captcha-desc" data-i18n="contact.captcha.hint">Verificação de segurança antes do envio</p>
-              <button type="submit" class="btn btn-primary cform-btn pageclip-form__submit">
+              <button type="submit" class="btn btn-primary cform-btn">
                 <span data-i18n="contact.form.submit">Enviar mensagem</span>
               </button>
             </div>
@@ -614,7 +611,6 @@
   <script src="vendor/jquery.nicescroll.min.js"></script>
   <script src="nicescroll.init.js"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
-  <script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
   <script src="i18n.js"></script>
   <script src="link-previews.js"></script>
   <script src="notion-mention-link.js"></script>
